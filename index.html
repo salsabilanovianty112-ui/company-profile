@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teknik Komputer dan Jaringan - SMK Banjar Asri Cimaung</title>
-    <!-- Tailwind CSS -->
+    <title>Portal Belajar TKJ - SMK Banjar Asri Cimaung</title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <script>
         tailwind.config = {
             theme: {
@@ -23,922 +23,1566 @@
                     },
                     colors: {
                         navy: {
-                            950: '#050b14',
-                            900: '#0a1224',
-                            800: '#111e38',
-                            700: '#1a2d52',
+                            800: '#0d2847',
+                            900: '#071930',
+                            950: '#040e1c',
                         },
-                        tech: {
+                        asriblue: {
+                            500: '#0072bc',
+                            600: '#005b96',
                             400: '#38bdf8',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                        }
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        asrigold: {
+                            400: '#fde047',
+                            500: '#facc15',
+                            600: '#eab308',
+                        },
+                        asrigreen: {
+                            500: '#16a34a',
+                            600: '#15803d',
                         }
                     }
                 }
             }
         }
     </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        .bg-circuit {
+            background-image: radial-gradient(rgba(56, 189, 248, 0.14) 1.2px, transparent 1.2px);
+            background-size: 22px 22px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
 </head>
-<body class="bg-navy-950 text-slate-200 font-sans antialiased selection:bg-tech-500 selection:text-white overflow-x-hidden">
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
 
-    <!-- ==================== 1. NAVBAR RESPONSIF ==================== -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-navy-950/80 backdrop-blur-md border-b border-slate-800/60">
+    <!-- ==================== SVG SYMBOL DEFINITIONS (REKONSTRUKSI PRESISI KEDUA LOGO) ==================== -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+        <!-- 1. LOGO YAYASAN TRI KARYA PEMBANGUNAN BANJAR ASRI -->
+        <symbol id="logo-yayasan" viewBox="0 0 240 240">
+            <defs>
+                <!-- Path melengkung atas untuk YAYASAN TRI KARYA PEMBANGUNAN -->
+                <path id="yayasanTopArc" d="M 30,185 L 22,102 L 120,34 L 218,102 L 210,185" fill="none"/>
+                <!-- Path melengkung bawah untuk BANJAR ASRI -->
+                <path id="yayasanBotArc" d="M 48,205 Q 120,224 192,205" fill="none"/>
+            </defs>
+
+            <!-- Lapisan Luar Hijau Segi Lima (Pentagon) -->
+            <polygon points="120,6 232,86 196,216 120,234 44,216 8,86" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+            <!-- Lapisan Garis Kuning Kedua -->
+            <polygon points="120,12 225,88 190,211 120,228 50,211 15,88" fill="#fde047"/>
+            <!-- Bidang Utama Biru Tua/Cerahkan Sesuai Logo Yayasan -->
+            <polygon points="120,17 219,91 185,206 120,222 55,206 21,91" fill="#0066b2"/>
+
+            <!-- Teks Kuning Mengikuti Sisi Segi Lima Atas -->
+            <text fill="#fde047" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="16.5" letter-spacing="0.8">
+                <textPath href="#yayasanTopArc" startOffset="50%" text-anchor="middle">YAYASAN TRI KARYA PEMBANGUNAN</textPath>
+            </text>
+
+            <!-- Teks Kuning BANJAR ASRI di Bagian Bawah -->
+            <text fill="#fde047" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="18.5" letter-spacing="1.2">
+                <textPath href="#yayasanBotArc" startOffset="50%" text-anchor="middle">BANJAR ASRI</textPath>
+            </text>
+
+            <!-- Simbol Belah Ketupat Tengah (Outer Yellow Border) -->
+            <polygon points="120,48 196,124 120,200 44,124" fill="#fde047"/>
+            <!-- Inner Dark Charcoal/Black Diamond -->
+            <polygon points="120,54 190,124 120,194 50,124" fill="#26292e"/>
+
+            <!-- Kotak Putih & Segitiga Kiri di Dalam Belah Ketupat -->
+            <polygon points="84,88 153,88 117,124 153,160 84,160" fill="#ffffff" stroke="#fde047" stroke-width="2.5"/>
+
+            <!-- Bagian Kanan Belah Ketupat: Garis-garis Horizontal Kuning & Hitam -->
+            <g>
+                <polygon points="154,90 188,124 154,158 120,124" fill="#26292e"/>
+                <!-- Garis horizontal kuning presisi -->
+                <line x1="147" y1="96" x2="161" y2="96" stroke="#fde047" stroke-width="3.2"/>
+                <line x1="140" y1="103" x2="168" y2="103" stroke="#fde047" stroke-width="3.2"/>
+                <line x1="133" y1="110" x2="175" y2="110" stroke="#fde047" stroke-width="3.2"/>
+                <line x1="126" y1="117" x2="182" y2="117" stroke="#fde047" stroke-width="3.2"/>
+                <line x1="121" y1="124" x2="188" y2="124" stroke="#fde047" stroke-width="3.2"/>
+                <line x1="126" y1="131" x2="182" y2="131" stroke="#fde047" stroke-width="3.2"/>
+                <line x1="133" y1="138" x2="175" y2="138" stroke="#fde047" stroke-width="3.2"/>
+                <line x1="140" y1="145" x2="168" y2="145" stroke="#fde047" stroke-width="3.2"/>
+                <line x1="147" y1="152" x2="161" y2="152" stroke="#fde047" stroke-width="3.2"/>
+                <!-- Garis batas diagonal kuning pemisah tengah -->
+                <line x1="154" y1="89" x2="119" y2="124" stroke="#fde047" stroke-width="2.8"/>
+                <line x1="119" y1="124" x2="154" y2="159" stroke="#fde047" stroke-width="2.8"/>
+            </g>
+        </symbol>
+
+        <!-- 2. LOGO JURUSAN TEKNIK KOMPUTER DAN JARINGAN SMK BANJAR ASRI CIMAUNG -->
+        <symbol id="logo-tkj" viewBox="0 0 240 240">
+            <defs>
+                <!-- Path melingkar atas: TEKNIK KOMPUTER DAN JARINGAN -->
+                <path id="tkjTopCircle" d="M 48,120 A 72,72 0 1,1 192,120" fill="none"/>
+                <!-- Path melingkar bawah: SMK BANJAR ASRI CIMAUNG -->
+                <path id="tkjBotCircle" d="M 43,125 A 77,77 0 0,0 197,125" fill="none"/>
+            </defs>
+
+            <!-- Roda Gigi (Gear) 12 Gigi Berwarna Biru dengan Outline Hitam -->
+            <g fill="#0072bc" stroke="#0f172a" stroke-width="3.2" stroke-linejoin="round">
+                <!-- 12 Gigi Roda Gigi diputar setiap 30 derajat -->
+                <path d="M 106,8 L 134,8 L 137,26 A 96,96 0 0,1 156,31 L 168,17 L 192,31 L 185,48 A 96,96 0 0,1 199,62 L 216,55 L 230,79 L 215,91 A 96,96 0 0,1 220,110 L 238,113 L 238,141 L 220,144 A 96,96 0 0,1 215,163 L 230,175 L 216,199 L 199,192 A 96,96 0 0,1 185,206 L 192,223 L 168,237 L 156,223 A 96,96 0 0,1 137,228 L 134,246 L 106,246 L 103,228 A 96,96 0 0,1 84,223 L 72,237 L 48,223 L 55,206 A 96,96 0 0,1 41,192 L 24,199 L 10,175 L 25,163 A 96,96 0 0,1 20,144 L 2,141 L 2,113 L 20,110 A 96,96 0 0,1 25,91 L 10,79 L 24,55 L 41,62 A 96,96 0 0,1 55,48 L 48,31 L 72,17 L 84,31 A 96,96 0 0,1 103,26 Z" transform="translate(0,-7) scale(1, 0.99)"/>
+            </g>
+
+            <!-- Lingkaran Dalam Kuning Cerah dengan Outline Hitam -->
+            <circle cx="120" cy="120" r="85" fill="#fff200" stroke="#0f172a" stroke-width="3.2"/>
+
+            <!-- Teks Melingkar Atas: TEKNIK KOMPUTER DAN JARINGAN -->
+            <text fill="#0f172a" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="11.6" letter-spacing="0.4">
+                <textPath href="#tkjTopCircle" startOffset="50%" text-anchor="middle">TEKNIK KOMPUTER DAN JARINGAN</textPath>
+            </text>
+
+            <!-- Teks Melingkar Bawah: SMK BANJAR ASRI CIMAUNG -->
+            <text fill="#0f172a" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.5">
+                <textPath href="#tkjBotCircle" startOffset="50%" text-anchor="middle">SMK BANJAR ASRI CIMAUNG</textPath>
+            </text>
+
+            <!-- Ikon Menara Pemancar / Tower BTS di Tengah -->
+            <g stroke="#0f172a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Gelombang Sinyal di Puncak Kanan -->
+                <path d="M 124,63 A 7,7 0 0,0 130,69"/>
+                <path d="M 127,59 A 12,12 0 0,0 135,67"/>
+                <path d="M 130,55 A 17,17 0 0,0 140,65"/>
+
+                <!-- Rangka Utama Tower BTS -->
+                <line x1="120" y1="68" x2="99" y2="148" stroke-width="2.3"/>
+                <line x1="120" y1="68" x2="141" y2="148" stroke-width="2.3"/>
+                <line x1="120" y1="68" x2="120" y2="152" stroke-width="1.8"/>
+
+                <!-- Palang Horizontal & Diagonal Kisi-kisi Tower -->
+                <line x1="115" y1="86" x2="125" y2="86"/>
+                <line x1="111" y1="101" x2="129" y2="101"/>
+                <line x1="107" y1="116" x2="133" y2="116"/>
+                <line x1="103" y1="131" x2="137" y2="131"/>
+                <line x1="100" y1="145" x2="140" y2="145"/>
+
+                <!-- Silang Diagonal -->
+                <line x1="115" y1="86" x2="129" y2="101" stroke-width="1.4"/>
+                <line x1="125" y1="86" x2="111" y2="101" stroke-width="1.4"/>
+                <line x1="111" y1="101" x2="133" y2="116" stroke-width="1.4"/>
+                <line x1="129" y1="101" x2="107" y2="116" stroke-width="1.4"/>
+                <line x1="107" y1="116" x2="137" y2="131" stroke-width="1.4"/>
+                <line x1="133" y1="116" x2="103" y2="131" stroke-width="1.4"/>
+                <line x1="103" y1="131" x2="140" y2="145" stroke-width="1.4"/>
+                <line x1="137" y1="131" x2="100" y2="145" stroke-width="1.4"/>
+            </g>
+
+            <!-- Ikon Monitor Komputer di Bawah Menara -->
+            <g stroke="#0f172a" stroke-width="2.2" fill="#fff200" stroke-linejoin="round">
+                <!-- Layar Monitor Perspektif Ringan -->
+                <polygon points="107,158 134,156 134,175 107,177" fill="#fff200"/>
+                <polygon points="109,160 132,158.5 132,172.5 109,174" fill="#fff200" stroke-width="1.2"/>
+                <!-- Leher & Dudukan Monitor -->
+                <line x1="120" y1="176" x2="120" y2="181" stroke-width="2.5"/>
+                <ellipse cx="120" cy="182" rx="9" ry="2.2" fill="#0f172a"/>
+            </g>
+        </symbol>
+    </svg>
+
+    <!-- ==================== 1. HEADER & NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Logo & Brand -->
-                <a href="#beranda" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-tech-400 to-blue-600 flex items-center justify-center shadow-lg shadow-tech-500/25 group-hover:scale-105 transition-transform">
-                        <i data-lucide="network" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <div>
-                        <span class="block text-lg font-extrabold tracking-tight text-white leading-none">TKJ <span class="text-tech-400">BANJAR ASRI</span></span>
-                        <span class="block text-xs font-mono text-slate-400 mt-1">SMK Banjar Asri Cimaung</span>
-                    </div>
-                </a>
-
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center gap-8">
-                    <a href="#beranda" class="text-sm font-medium text-slate-300 hover:text-tech-400 transition-colors">Beranda</a>
-                    <a href="#tentang" class="text-sm font-medium text-slate-300 hover:text-tech-400 transition-colors">Tentang TKJ</a>
-                    <a href="#materi" class="text-sm font-medium text-slate-300 hover:text-tech-400 transition-colors">Materi Pembelajaran</a>
-                    <a href="#prospek" class="text-sm font-medium text-slate-300 hover:text-tech-400 transition-colors">Prospek Kerja</a>
-                    <a href="#kontak" class="px-5 py-2.5 rounded-xl bg-tech-500 hover:bg-tech-400 text-navy-950 font-semibold text-sm transition-all shadow-lg shadow-tech-500/20 hover:shadow-tech-400/40">
-                        Hubungi Kami
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
+                
+                <!-- Kedua Logo Sekolah & Jurusan Berdampingan -->
+                <div class="flex items-center justify-between gap-2">
+                    <a href="#" class="flex items-center gap-2.5 sm:gap-3.5 group focus:outline-none">
+                        <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 bg-white/5 px-2 py-1 rounded-2xl border border-white/10 group-hover:border-asrigold-400/50 transition">
+                            <!-- Logo Yayasan Tri Karya Pembangunan Banjar Asri -->
+                            <svg class="w-11 h-11 sm:w-12 sm:h-12 drop-shadow-md transition-transform duration-300 group-hover:scale-105" role="img" aria-label="Logo Yayasan Tri Karya Pembangunan Banjar Asri">
+                                <use href="#logo-yayasan"></use>
+                            </svg>
+                            <!-- Logo Jurusan TKJ SMK Banjar Asri Cimaung -->
+                            <svg class="w-11 h-11 sm:w-12 sm:h-12 drop-shadow-md transition-transform duration-300 group-hover:scale-105" role="img" aria-label="Logo TKJ SMK Banjar Asri Cimaung">
+                                <use href="#logo-tkj"></use>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white leading-tight">
+                                    Portal Belajar <span class="text-asrigold-400">TKJ</span>
+                                </h1>
+                                <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-asriblue-500/30 text-asriblue-400 border border-asriblue-400/40 rounded-full">
+                                    Vokasi
+                                </span>
+                            </div>
+                            <p class="text-[11px] sm:text-xs text-slate-300 font-medium mt-0.5">
+                                SMK Banjar Asri Cimaung &bull; Teknik Komputer dan Jaringan
+                            </p>
+                        </div>
                     </a>
-                </nav>
 
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-navy-800 text-slate-200 hover:text-tech-400 border border-slate-700/70">
-                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                    <!-- Mobile Quick Jump Button -->
+                    <a href="#mini-lab" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-asrigold-500 text-navy-950 font-extrabold text-xs shadow hover:bg-asrigold-400 transition flex-shrink-0">
+                        <i class="fa-solid fa-terminal"></i>
+                        <span>Mini Lab</span>
+                    </a>
+                </div>
+
+                <!-- Navigasi Cepat & Pencarian Real-Time -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                    <!-- Quick Nav Links (Desktop) -->
+                    <nav class="hidden xl:flex items-center gap-1 text-xs font-semibold text-slate-300 mr-1">
+                        <a href="#katalog-materi" class="px-3 py-2 rounded-lg hover:bg-navy-800 hover:text-white transition">Katalog Materi</a>
+                        <a href="#kalkulator-subnet" class="px-3 py-2 rounded-lg hover:bg-navy-800 hover:text-white transition">Kalkulator Subnet</a>
+                        <a href="#kuis-tkj" class="px-3 py-2 rounded-lg hover:bg-navy-800 hover:text-white transition">Kuis TKJ</a>
+                    </nav>
+
+                    <!-- Kolom Pencarian Real-Time -->
+                    <div class="relative flex-grow sm:w-64">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                        </span>
+                        <input type="text" id="searchInput" placeholder="Cari materi, MikroTik, VLAN, IP..." 
+                            class="w-full pl-9 pr-8 py-2 bg-navy-800 border border-slate-700 rounded-xl text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-asriblue-400 focus:border-transparent transition">
+                        <button id="clearSearchBtn" type="button" class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-white" title="Hapus pencarian">
+                            <i class="fa-solid fa-circle-xmark text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- Desktop CTA Button -->
+                    <a href="#mini-lab" class="hidden lg:inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-asrigold-500 hover:bg-asrigold-400 text-navy-950 font-extrabold text-xs sm:text-sm shadow-md transition">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Kalkulator & Kuis</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Filter Tab Berdasarkan Jenjang Kelas -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-3 pt-1 no-scrollbar" role="tablist" aria-label="Filter Jenjang Kelas">
+                <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-asriblue-500 text-white shadow-sm">
+                    <i class="fa-solid fa-layer-group mr-1.5"></i>Semua Kelas (12)
+                </button>
+                <button type="button" data-filter="X" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-navy-800 text-slate-300 hover:bg-slate-700 hover:text-white">
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1.5"></span>Kelas X (Dasar Kejuruan)
+                </button>
+                <button type="button" data-filter="XI" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-navy-800 text-slate-300 hover:bg-slate-700 hover:text-white">
+                    <span class="inline-block w-2 h-2 rounded-full bg-asriblue-400 mr-1.5"></span>Kelas XI (Infrastruktur & Sistem)
+                </button>
+                <button type="button" data-filter="XII" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-navy-800 text-slate-300 hover:bg-slate-700 hover:text-white">
+                    <span class="inline-block w-2 h-2 rounded-full bg-asrigold-400 mr-1.5"></span>Kelas XII (Layanan & Keamanan)
                 </button>
             </div>
-        </div>
-
-        <!-- Mobile Dropdown Navigation -->
-        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-b border-slate-800 px-4 pt-3 pb-6 space-y-2">
-            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-tech-400">Beranda</a>
-            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-tech-400">Tentang TKJ</a>
-            <a href="#materi" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-tech-400">Materi Pembelajaran</a>
-            <a href="#prospek" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-tech-400">Prospek Kerja</a>
-            <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold bg-tech-500 text-navy-950 text-center mt-3">Kontak & Lokasi</a>
         </div>
     </header>
 
-    <!-- ==================== 2. HERO SECTION ==================== -->
-    <section id="beranda" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
-        <!-- Decorative Background Grid & Glow -->
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-25 pointer-events-none"></div>
-        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[36rem] h-[20rem] bg-tech-500/20 blur-[120px] rounded-full pointer-events-none"></div>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white overflow-hidden border-b border-slate-800">
+        <div class="absolute inset-0 bg-circuit opacity-75 pointer-events-none"></div>
+        <!-- Decorative Ambient Glows -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-asriblue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-asrigold-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
-                <!-- Left Column: Copy & CTA -->
-                <div class="lg:col-span-7 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-navy-800/90 border border-tech-500/30 text-tech-400 text-xs sm:text-sm font-mono mb-6">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                        <span>Kompetensi Keahlian Unggulan • Cimaung, Kab. Bandung</span>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                
+                <!-- Kolom Kiri: Identitas, Judul & Tombol Navigasi Cepat -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/90 border border-asrigold-400/40 text-asrigold-400 text-xs font-bold shadow-sm">
+                        <i class="fa-solid fa-school"></i>
+                        <span>Yayasan Tri Karya Pembangunan &bull; SMK Banjar Asri Cimaung</span>
                     </div>
 
-                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] mb-6">
-                        Teknik Komputer dan Jaringan - <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-400 via-blue-400 to-indigo-400">SMK Banjar Asri</span>
-                    </h1>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+                        Portal Belajar <span class="text-transparent bg-clip-text bg-gradient-to-r from-asriblue-400 via-sky-300 to-asrigold-400">TKJ SMK Banjar Asri Cimaung</span>
+                    </h2>
 
-                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
-                        Mencetak generasi teknisi jaringan, administrator server, dan spesialis infrastruktur IT yang kompeten, bersertifikasi industri (MikroTik & Cisco), serta siap bersaing di era transformasi digital.
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+                        Platform pembelajaran digital terpadu bagi siswa-siswi Kompetensi Keahlian <strong>Teknik Komputer dan Jaringan (TKJ)</strong>. Pelajari modul teori, simulasi perintah CLI MikroTik & Linux Debian, hingga latihan soal Uji Kompetensi Keahlian (UKK).
                     </p>
 
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#materi" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-tech-500 to-blue-600 hover:from-tech-400 hover:to-blue-500 text-white font-bold text-base shadow-xl shadow-tech-500/25 flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5">
-                            <i data-lucide="book-open-check" class="w-5 h-5"></i>
-                            <span>Jelajahi Kurikulum & Materi</span>
+                    <!-- Tombol Navigasi Cepat -->
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#katalog-materi" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-asriblue-500 hover:bg-asriblue-400 text-white font-bold text-sm shadow-lg shadow-asriblue-500/30 transition">
+                            <i class="fa-solid fa-book-open"></i>
+                            <span>Katalog Materi</span>
                         </a>
-                        <a href="#tentang" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-navy-800/80 hover:bg-navy-700 text-slate-200 font-semibold text-base border border-slate-700 flex items-center justify-center gap-2 transition-all">
-                            <i data-lucide="server" class="w-5 h-5 text-tech-400"></i>
-                            <span>Fasilitas Lab TKJ</span>
+                        <a href="#kalkulator-subnet" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-asrigold-500 hover:bg-asrigold-400 text-navy-950 font-extrabold text-sm shadow-lg shadow-asrigold-500/20 transition">
+                            <i class="fa-solid fa-network-wired"></i>
+                            <span>Kalkulator Subnetting</span>
+                        </a>
+                        <a href="#kuis-tkj" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-sm transition">
+                            <i class="fa-solid fa-clipboard-check text-asrigold-400"></i>
+                            <span>Kuis TKJ</span>
                         </a>
                     </div>
+                </div>
 
-                    <!-- Key Highlights -->
-                    <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
-                        <div>
-                            <p class="text-2xl sm:text-3xl font-extrabold text-white font-mono">100%</p>
-                            <p class="text-xs sm:text-sm text-slate-400 mt-1">Praktik Lab Nyata</p>
+                <!-- Kolom Kanan: Showcase Kedua Logo + 4 Statistik Ringkas -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Kartu Tampilan Kedua Logo Resmi -->
+                    <div class="bg-navy-800/80 backdrop-blur-md border border-slate-700/80 rounded-2xl p-5 shadow-xl">
+                        <div class="flex items-center justify-center gap-6 sm:gap-8">
+                            <div class="flex flex-col items-center text-center">
+                                <div class="p-2 bg-white/5 rounded-2xl border border-white/10 shadow-inner">
+                                    <svg class="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-lg" role="img" aria-label="Logo Yayasan Tri Karya Pembangunan Banjar Asri">
+                                        <use href="#logo-yayasan"></use>
+                                    </svg>
+                                </div>
+                                <span class="text-[11px] font-bold text-asrigold-400 mt-2">Yayasan Tri Karya<br>Pembangunan</span>
+                            </div>
+
+                            <div class="h-16 w-px bg-slate-700"></div>
+
+                            <div class="flex flex-col items-center text-center">
+                                <div class="p-2 bg-white/5 rounded-2xl border border-white/10 shadow-inner">
+                                    <svg class="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-lg" role="img" aria-label="Logo Jurusan TKJ SMK Banjar Asri Cimaung">
+                                        <use href="#logo-tkj"></use>
+                                    </svg>
+                                </div>
+                                <span class="text-[11px] font-bold text-asriblue-400 mt-2">Kompetensi Keahlian<br>TKJ Banjar Asri</span>
+                            </div>
                         </div>
-                        <div>
-                            <p class="text-2xl sm:text-3xl font-extrabold text-tech-400 font-mono">MTCNA</p>
-                            <p class="text-xs sm:text-sm text-slate-400 mt-1">Standar Kurikulum</p>
+                    </div>
+
+                    <!-- 4 Kartu Statistik Ringkas -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3">
+                        <div class="bg-navy-800/90 border border-slate-700/80 rounded-xl p-3.5 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-asriblue-500/20 text-asriblue-400 flex items-center justify-center text-base flex-shrink-0">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <div>
+                                <div class="text-lg font-black text-white leading-none">12 Modul</div>
+                                <div class="text-[11px] text-slate-400 font-medium mt-1">Materi Lengkap</div>
+                            </div>
                         </div>
-                        <div>
-                            <p class="text-2xl sm:text-3xl font-extrabold text-white font-mono">FTTH</p>
-                            <p class="text-xs sm:text-sm text-slate-400 mt-1">Fiber Optik Ready</p>
+
+                        <div class="bg-navy-800/90 border border-slate-700/80 rounded-xl p-3.5 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-base flex-shrink-0">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <div class="text-lg font-black text-white leading-none">Kelas X-XII</div>
+                                <div class="text-[11px] text-slate-400 font-medium mt-1">Kurikulum Vokasi</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-navy-800/90 border border-slate-700/80 rounded-xl p-3.5 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-asrigold-500/20 text-asrigold-400 flex items-center justify-center text-base flex-shrink-0">
+                                <i class="fa-solid fa-terminal"></i>
+                            </div>
+                            <div>
+                                <div class="text-lg font-black text-white leading-none">Praktikum CLI</div>
+                                <div class="text-[11px] text-slate-400 font-medium mt-1">MikroTik & Linux</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-navy-800/90 border border-slate-700/80 rounded-xl p-3.5 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center text-base flex-shrink-0">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <div>
+                                <div class="text-lg font-black text-white leading-none">Kalkulator IPv4</div>
+                                <div class="text-[11px] text-slate-400 font-medium mt-1">Subnetting Instan</div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Column: Interactive Network Terminal Card -->
-                <div class="lg:col-span-5">
-                    <div class="relative rounded-3xl bg-navy-900/90 border border-slate-700/80 p-5 sm:p-6 shadow-2xl animate-float">
-                        <!-- Window Controls -->
-                        <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
-                            <div class="flex items-center gap-2">
-                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                            </div>
-                            <span class="text-xs font-mono text-slate-400">admin@router-smkbanjarasri:~</span>
-                        </div>
-
-                        <!-- Simulated RouterOS / Linux Output -->
-                        <div class="font-mono text-xs sm:text-sm space-y-2.5 text-slate-300">
-                            <p class="text-emerald-400">$ /system identity print</p>
-                            <p class="text-slate-400 pl-3">name: <span class="text-white font-semibold">"CORE-ROUTER-TKJ-BANJARASRI"</span></p>
-                            
-                            <p class="text-emerald-400 pt-1">$ /interface ethernet monitor</p>
-                            <div class="bg-navy-950 rounded-xl p-3 border border-slate-800/90 space-y-1.5 text-xs">
-                                <div class="flex justify-between">
-                                    <span class="text-tech-400">ether1-WAN-ISP</span>
-                                    <span class="text-emerald-400">1Gbps • LINK UP</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-tech-400">sfp1-FIBER-LAB</span>
-                                    <span class="text-emerald-400">10Gbps • ACTIVE</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-tech-400">ether2-SERVER-PROXMOX</span>
-                                    <span class="text-emerald-400">1Gbps • LINK UP</span>
-                                </div>
-                            </div>
-
-                            <p class="text-emerald-400 pt-1">$ ./cek_kompetensi_siswa.sh</p>
-                            <div class="flex flex-wrap gap-2 pt-1">
-                                <span class="px-2.5 py-1 rounded-lg bg-tech-500/15 text-tech-400 border border-tech-500/30 text-xs">MikroTik Routing</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-400 border border-blue-500/30 text-xs">Linux Debian Server</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 text-xs">Cisco VLAN</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs">Fiber Splicing</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== 3. TENTANG JURUSAN TKJ ==================== -->
-    <section id="tentang" class="py-20 bg-navy-900/50 border-y border-slate-800/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-tech-400 font-mono text-sm font-semibold uppercase tracking-wider">Profil Kompetensi</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Mengapa Memilih Jurusan TKJ SMK Banjar Asri?</h2>
-                <p class="text-slate-400 text-base sm:text-lg">
-                    Berlokasi strategis di Cimaung, Kabupaten Bandung, program keahlian TKJ kami memadukan kurikulum merdeka berbasis industri dengan fasilitas praktikum perangkat keras jaringan modern.
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+
+        <!-- ==================== 2. KATALOG MATERI TKJ LENGKAP ==================== -->
+        <section id="katalog-materi" class="scroll-mt-36">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-asriblue-600">Modul Pembelajaran & Praktikum Lab</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-navy-900 mt-1">Katalog Materi TKJ (Kelas X – XII)</h2>
+                </div>
+                <p id="resultCounter" class="text-xs sm:text-sm text-slate-500 font-semibold bg-white px-3.5 py-1.5 rounded-xl border border-slate-200 shadow-sm">
+                    Menampilkan 12 dari 12 modul materi
                 </p>
             </div>
 
-            <!-- Visi Misi & Keunggulan Grid -->
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                <!-- Card 1: Visi Misi -->
-                <div class="rounded-3xl bg-navy-800/60 border border-slate-700/70 p-7 hover:border-tech-500/50 transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-tech-500/15 border border-tech-500/30 flex items-center justify-center text-tech-400 mb-6">
-                        <i data-lucide="target" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Visi & Misi Jurusan</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
-                        Menjadi pusat pendidikan vokasi bidang infrastruktur jaringan dan komputasi awan yang unggul, berakhlak mulia, dan adaptif terhadap perkembangan teknologi global.
-                    </p>
-                    <ul class="space-y-2 text-sm text-slate-400">
-                        <li class="flex items-start gap-2">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-tech-400 shrink-0 mt-0.5"></i>
-                            <span>Pembelajaran berbasis proyek (Project-Based Learning).</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-tech-400 shrink-0 mt-0.5"></i>
-                            <span>Penguatan karakter disiplin & etos kerja industri IT.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Card 2: Fasilitas Lab -->
-                <div class="rounded-3xl bg-navy-800/60 border border-slate-700/70 p-7 hover:border-tech-500/50 transition-all">
-                    <div class="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-6">
-                        <i data-lucide="cpu" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Fasilitas Lab Jaringan Lengkap</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
-                        Siswa tidak hanya belajar teori, tetapi langsung mengonfigurasi perangkat nyata di laboratorium berstandar industri.
-                    </p>
-                    <ul class="space-y-2 text-sm text-slate-400">
-                        <li class="flex items-start gap-2">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>
-                            <span>MikroTik RouterBoard & Cisco Manageable Switch.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>
-                            <span>Fusion Splicer, OTDR, & Kit Instalasi Fiber Optik FTTH.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>
-                            <span>Rak Server Rackmount & PC Workstation Spesifikasi Tinggi.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Card 3: Sertifikasi & Industri -->
-                <div class="rounded-3xl bg-navy-800/60 border border-slate-700/70 p-7 hover:border-tech-500/50 transition-all md:col-span-2 lg:col-span-1">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6">
-                        <i data-lucide="award" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Sertifikasi & Kemitraan</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
-                        Lulusan dibekali sertifikat kompetensi resmi sebagai nilai tambah utama saat melamar kerja maupun berwirausaha.
-                    </p>
-                    <ul class="space-y-2 text-sm text-slate-400">
-                        <li class="flex items-start gap-2">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                            <span>Uji Kompetensi Keahlian (UKK) bersama LSP & Industri ISP.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                            <span>Persiapan Sertifikasi Internasional MTCNA & CCNA.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                            <span>Praktik Kerja Lapangan (PKL) di ISP & Perusahaan IT Bandung.</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 4. MATERI PEMBELAJARAN TKJ (INTERAKTIF) ==================== -->
-    <section id="materi" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-tech-400 font-mono text-sm font-semibold uppercase tracking-wider">Kurikulum & Silabus</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Materi Pembelajaran TKJ</h2>
-                <p class="text-slate-400 text-base sm:text-lg">
-                    Eksplorasi materi pembelajaran dari Kelas X hingga Kelas XII. Filter berdasarkan tingkatan kelas atau bidang keahlian jaringan, lalu klik kartu untuk melihat detail silabus dan praktik.
-                </p>
+            <!-- Grid Kartu Materi -->
+            <div id="materialsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Kartu dirender dinamis via JavaScript -->
             </div>
 
-            <!-- Filter Controls Container -->
-            <div class="bg-navy-900/90 border border-slate-800 rounded-3xl p-4 sm:p-6 mb-10 space-y-4">
-                <!-- Filter Baris 1: Tingkatan Kelas -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800/80">
-                    <span class="text-xs font-mono uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                        <i data-lucide="layers" class="w-4 h-4 text-tech-400"></i> Filter Tingkatan Kelas:
-                    </span>
-                    <div class="flex flex-wrap gap-2" id="grade-filters">
-                        <button data-grade="ALL" class="grade-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-tech-500 text-navy-950 transition-all">Semua Kelas</button>
-                        <button data-grade="X" class="grade-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-800 text-slate-300 hover:bg-navy-700 border border-slate-700 transition-all">Kelas X (Dasar)</button>
-                        <button data-grade="XI" class="grade-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-800 text-slate-300 hover:bg-navy-700 border border-slate-700 transition-all">Kelas XI (Menengah)</button>
-                        <button data-grade="XII" class="grade-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-800 text-slate-300 hover:bg-navy-700 border border-slate-700 transition-all">Kelas XII (Lanjutan)</button>
-                    </div>
+            <!-- Empty State jika Pencarian Tidak Cocok -->
+            <div id="emptyState" class="hidden text-center py-14 px-4 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                <div class="w-16 h-16 mx-auto bg-slate-100 text-slate-400 rounded-full flex items-center justify-center text-2xl mb-4">
+                    <i class="fa-solid fa-folder-open"></i>
                 </div>
-
-                <!-- Filter Baris 2: Kategori Bidang TKJ & Pencarian -->
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div class="flex flex-wrap gap-2" id="category-filters">
-                        <button data-cat="ALL" class="cat-btn active px-3.5 py-2 rounded-xl text-xs font-medium bg-blue-600 text-white transition-all">Semua Bidang</button>
-                        <button data-cat="Jaringan Dasar" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-navy-800 text-slate-300 hover:bg-navy-700 border border-slate-700 transition-all">Jaringan Dasar</button>
-                        <button data-cat="Infrastruktur Jaringan" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-navy-800 text-slate-300 hover:bg-navy-700 border border-slate-700 transition-all">Infrastruktur (MikroTik/Cisco)</button>
-                        <button data-cat="Administrasi Sistem" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-navy-800 text-slate-300 hover:bg-navy-700 border border-slate-700 transition-all">Administrasi Sistem Jaringan</button>
-                        <button data-cat="Layanan Jaringan" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-navy-800 text-slate-300 hover:bg-navy-700 border border-slate-700 transition-all">Teknologi Layanan Jaringan</button>
-                        <button data-cat="Keamanan Jaringan" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-navy-800 text-slate-300 hover:bg-navy-700 border border-slate-700 transition-all">Keamanan Jaringan</button>
-                    </div>
-
-                    <!-- Search Box -->
-                    <div class="relative w-full lg:w-64 shrink-0">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="materi-search" placeholder="Cari topik (mis. VLAN, Linux)..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-navy-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-tech-400">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Materi Cards Grid -->
-            <div id="materi-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Cards will be dynamically rendered via JavaScript -->
-            </div>
-
-            <!-- Empty State (if no filter matches) -->
-            <div id="empty-state" class="hidden text-center py-16 bg-navy-900/40 rounded-3xl border border-slate-800">
-                <i data-lucide="folder-search" class="w-12 h-12 text-slate-500 mx-auto mb-3"></i>
-                <h3 class="text-lg font-bold text-white">Materi tidak ditemukan</h3>
-                <p class="text-slate-400 text-sm mt-1">Coba ubah kombinasi filter kelas, kategori, atau kata kunci pencarian.</p>
-                <button id="reset-filters-btn" class="mt-4 px-5 py-2.5 rounded-xl bg-tech-500 text-navy-950 font-semibold text-sm hover:bg-tech-400 transition-colors">
-                    Reset Semua Filter
+                <h3 class="text-lg font-bold text-navy-900">Materi Tidak Ditemukan</h3>
+                <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Tidak ada modul TKJ yang cocok dengan kata kunci atau filter jenjang kelas yang sedang aktif.</p>
+                <button type="button" onclick="resetFilters()" class="mt-4 px-5 py-2.5 bg-asriblue-600 text-white text-sm font-bold rounded-xl hover:bg-asriblue-500 transition shadow">
+                    Reset Pencarian & Filter
                 </button>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ==================== 5. PROSPEK KARIR & ALUMNI ==================== -->
-    <section id="prospek" class="py-20 bg-navy-900/60 border-y border-slate-800/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-tech-400 font-mono text-sm font-semibold uppercase tracking-wider">Masa Depan Lulusan</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Prospek Karir Lulusan TKJ</h2>
-                <p class="text-slate-400 text-base sm:text-lg">
-                    Kebutuhan tenaga ahli jaringan komputer terus meningkat di berbagai sektor perusahaan, penyedia layanan internet (ISP), instansi pemerintah, hingga wirausaha IT.
-                </p>
+        <!-- ==================== 4. ALAT BANTU INTERAKTIF (MINI LAB TKJ) ==================== -->
+        <section id="mini-lab" class="scroll-mt-32 pt-2">
+            <div class="mb-6">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-asrigold-600">Laboratorium Digital TKJ</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-navy-900 mt-1">Mini Lab Interaktif SMK Banjar Asri</h2>
+                <p class="text-sm text-slate-600 mt-1">Gunakan kalkulator subnetting IPv4 otomatis untuk memeriksa perhitungan tugas jaringan dan uji kemampuanmu dengan kuis 10 soal TKJ.</p>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Career 1 -->
-                <div class="group rounded-3xl bg-navy-950 border border-slate-800 p-6 hover:border-tech-500/60 transition-all hover:-translate-y-1">
-                    <div class="w-12 h-12 rounded-2xl bg-tech-500/10 text-tech-400 flex items-center justify-center mb-5 group-hover:bg-tech-500 group-hover:text-navy-950 transition-colors">
-                        <i data-lucide="router" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">Network Engineer</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                        Merancang, membangun, dan memelihara infrastruktur jaringan skala lokal (LAN) maupun luas (WAN/ISP) berbasis MikroTik & Cisco.
-                    </p>
-                    <span class="inline-block text-xs font-mono text-tech-400 bg-tech-500/10 px-3 py-1 rounded-lg">ISP & Telekomunikasi</span>
-                </div>
-
-                <!-- Career 2 -->
-                <div class="group rounded-3xl bg-navy-950 border border-slate-800 p-6 hover:border-blue-500/60 transition-all hover:-translate-y-1">
-                    <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-5 group-hover:bg-blue-500 group-hover:text-white transition-colors">
-                        <i data-lucide="server-cog" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">System Administrator</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                        Mengelola server berbasis Linux/Windows, virtualisasi cloud, layanan hosting, database server, serta backup sistem perusahaan.
-                    </p>
-                    <span class="inline-block text-xs font-mono text-blue-400 bg-blue-500/10 px-3 py-1 rounded-lg">Data Center & Cloud</span>
-                </div>
-
-                <!-- Career 3 -->
-                <div class="group rounded-3xl bg-navy-950 border border-slate-800 p-6 hover:border-emerald-500/60 transition-all hover:-translate-y-1">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-5 group-hover:bg-emerald-500 group-hover:text-navy-950 transition-colors">
-                        <i data-lucide="wrench" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">IT Support & Fiber Technician</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                        Menangani troubleshooting perangkat keras/lunak, instalasi jaringan kantor, hingga penyambungan kabel serat optik (FTTH).
-                    </p>
-                    <span class="inline-block text-xs font-mono text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-lg">Perkantoran & Enterprise</span>
-                </div>
-
-                <!-- Career 4 -->
-                <div class="group rounded-3xl bg-navy-950 border border-slate-800 p-6 hover:border-indigo-500/60 transition-all hover:-translate-y-1">
-                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-5 group-hover:bg-indigo-500 group-hover:text-white transition-colors">
-                        <i data-lucide="shield-check" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white mb-2">Cyber Security Junior</h3>
-                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                        Melindungi jaringan dari serangan siber melalui konfigurasi firewall, VPN terenkripsi, monitoring lalu lintas data, dan audit keamanan.
-                    </p>
-                    <span class="inline-block text-xs font-mono text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-lg">Network Security</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 6. KONTAK & LOKASI SMK BANJAR ASRI ==================== -->
-    <section id="kontak" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-10 items-start">
-                <!-- Left Column: Info Sekolah & Peta -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div>
-                        <span class="text-tech-400 font-mono text-sm font-semibold uppercase tracking-wider">Informasi & Lokasi</span>
-                        <h2 class="text-3xl font-extrabold text-white mt-2 mb-3">Hubungi Jurusan TKJ SMK Banjar Asri</h2>
-                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-                            Tertarik bergabung menjadi siswa baru atau ingin menjalin kerja sama industri (PKL/Rekrutmen) dengan Jurusan TKJ SMK Banjar Asri? Silakan hubungi kami.
-                        </p>
-                    </div>
-
-                    <div class="space-y-4">
-                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-navy-900 border border-slate-800">
-                            <div class="w-10 h-10 rounded-xl bg-tech-500/15 text-tech-400 flex items-center justify-center shrink-0">
-                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- A. KALKULATOR SUBNETTING IPv4 -->
+                <div id="kalkulator-subnet" class="scroll-mt-36 lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-asriblue-500/20 text-asriblue-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-network-wired"></i>
                             </div>
                             <div>
-                                <h4 class="font-bold text-white text-sm">Alamat Sekolah</h4>
-                                <p class="text-slate-400 text-sm mt-1">Jl. Gunung Puntang KM. 1, Desa Cimaung, Kec. Cimaung, Kabupaten Bandung, Jawa Barat 40374</p>
+                                <h3 class="font-extrabold text-base sm:text-lg">Kalkulator Subnetting IPv4</h3>
+                                <p class="text-xs text-slate-400">Perhitungan Network, Broadcast, Wildcard & Range Host real-time</p>
                             </div>
                         </div>
-
-                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-navy-900 border border-slate-800">
-                            <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
-                                <i data-lucide="mail" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white text-sm">Email & Website</h4>
-                                <p class="text-slate-400 text-sm mt-1">tkj@smkbanjarasri.sch.id</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-navy-900 border border-slate-800">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
-                                <i data-lucide="clock" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white text-sm">Jam Operasional Lab & Sekretariat</h4>
-                                <p class="text-slate-400 text-sm mt-1">Senin – Jumat: 07.00 – 15.30 WIB</p>
-                            </div>
-                        </div>
+                        <span class="px-2.5 py-1 text-xs font-mono font-bold bg-navy-800 text-asrigold-400 rounded-lg border border-slate-700">CIDR /8–/30</span>
                     </div>
-                </div>
 
-                <!-- Right Column: Form Pesan -->
-                <div class="lg:col-span-7">
-                    <div class="rounded-3xl bg-navy-900 border border-slate-800 p-6 sm:p-8 shadow-xl">
-                        <h3 class="text-xl font-bold text-white mb-2">Kirim Pesan / Pertanyaan</h3>
-                        <p class="text-slate-400 text-sm mb-6">Isi formulir di bawah ini untuk pertanyaan seputar PPDB Jurusan TKJ, kurikulum, atau kemitraan.</p>
-
-                        <!-- Custom Notification Box (Replaces alert) -->
-                        <div id="form-feedback" class="hidden mb-6 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm flex items-start gap-3">
-                            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
-                            <div>
-                                <p class="font-bold text-white">Pesan Berhasil Terkirim!</p>
-                                <p class="mt-0.5 text-emerald-200/90">Terima kasih telah menghubungi Jurusan TKJ SMK Banjar Asri Cimaung. Tim kami akan segera merespons pesan Anda.</p>
+                    <div class="p-6 space-y-5">
+                        <!-- Input Alamat IP & Prefix CIDR -->
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                            <div class="sm:col-span-7">
+                                <label for="ipInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Alamat IPv4</label>
+                                <input type="text" id="ipInput" value="192.168.10.25" placeholder="Contoh: 192.168.10.25"
+                                    class="w-full px-3.5 py-2.5 font-mono text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-asriblue-500 focus:bg-white transition">
                             </div>
-                        </div>
-
-                        <form id="contact-form" class="space-y-5">
-                            <div class="grid sm:grid-cols-2 gap-5">
-                                <div>
-                                    <label for="nama" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Nama Lengkap</label>
-                                    <input type="text" id="nama" required placeholder="Contoh: Ahmad Fauzan" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-tech-400">
-                                </div>
-                                <div>
-                                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Email / No. WhatsApp</label>
-                                    <input type="text" id="email" required placeholder="Contoh: 081234567890" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-tech-400">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="kategori-pesan" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Perihal</label>
-                                <select id="kategori-pesan" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-tech-400">
-                                    <option value="PPDB">Informasi Pendaftaran Siswa Baru (PPDB TKJ)</option>
-                                    <option value="Kurikulum">Pertanyaan Materi & Sertifikasi TKJ</option>
-                                    <option value="Kemitraan">Kemitraan Industri / Praktik Kerja Lapangan (PKL)</option>
-                                    <option value="Lainnya">Lainnya</option>
+                            <div class="sm:col-span-5">
+                                <label for="cidrSelect" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">Prefix / CIDR</label>
+                                <select id="cidrSelect" class="w-full px-3.5 py-2.5 font-mono text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-asriblue-500 focus:bg-white transition">
+                                    <!-- Diisi otomatis via JS (/8 sampai /30) -->
                                 </select>
                             </div>
+                        </div>
 
-                            <div>
-                                <label for="pesan" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Isi Pesan</label>
-                                <textarea id="pesan" rows="4" required placeholder="Tuliskan pertanyaan atau pesan Anda di sini..." class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-tech-400"></textarea>
+                        <!-- Tombol Preset Cepat -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                                <span class="text-slate-500 font-bold mr-1">Preset Cepat:</span>
+                                <button type="button" onclick="setSubnetPreset('192.168.1.10', 24)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-asriblue-500 hover:text-white text-slate-700 font-mono font-bold transition">/24</button>
+                                <button type="button" onclick="setSubnetPreset('192.168.20.140', 25)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-asriblue-500 hover:text-white text-slate-700 font-mono font-bold transition">/25</button>
+                                <button type="button" onclick="setSubnetPreset('192.168.50.68', 26)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-asriblue-500 hover:text-white text-slate-700 font-mono font-bold transition">/26</button>
+                                <button type="button" onclick="setSubnetPreset('172.16.10.35', 27)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-asriblue-500 hover:text-white text-slate-700 font-mono font-bold transition">/27</button>
+                                <button type="button" onclick="setSubnetPreset('172.16.10.18', 28)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-asriblue-500 hover:text-white text-slate-700 font-mono font-bold transition">/28</button>
+                                <button type="button" onclick="setSubnetPreset('10.10.10.2', 30)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-asriblue-500 hover:text-white text-slate-700 font-mono font-bold transition">/30</button>
                             </div>
+                        </div>
 
-                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-tech-500 to-blue-600 hover:from-tech-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-tech-500/20 flex items-center justify-center gap-2 transition-all">
-                                <i data-lucide="send" class="w-4 h-4"></i>
-                                <span>Kirim Pesan Sekarang</span>
-                            </button>
-                        </form>
+                        <!-- Pesan Error Validasi IP -->
+                        <div id="subnetError" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2.5">
+                            <i class="fa-solid fa-triangle-exclamation text-base"></i>
+                            <span>Format IPv4 tidak valid! Pastikan terdiri dari 4 oktet angka antara 0 hingga 255 (contoh: 192.168.10.25).</span>
+                        </div>
+
+                        <!-- Tabel Hasil Perhitungan Real-Time -->
+                        <div id="subnetResultBox" class="bg-slate-50 rounded-2xl border border-slate-200 divide-y divide-slate-200 text-xs sm:text-sm overflow-hidden">
+                            <div class="grid grid-cols-2 px-4 py-3 hover:bg-white transition">
+                                <span class="text-slate-500 font-semibold">Network Address</span>
+                                <span id="resNetwork" class="font-mono font-extrabold text-navy-900 text-right">192.168.10.0</span>
+                            </div>
+                            <div class="grid grid-cols-2 px-4 py-3 hover:bg-white transition">
+                                <span class="text-slate-500 font-semibold">Broadcast Address</span>
+                                <span id="resBroadcast" class="font-mono font-extrabold text-navy-900 text-right">192.168.10.255</span>
+                            </div>
+                            <div class="grid grid-cols-2 px-4 py-3 hover:bg-white transition">
+                                <span class="text-slate-500 font-semibold">Subnet Mask</span>
+                                <span id="resNetmask" class="font-mono font-bold text-asriblue-600 text-right">255.255.255.0</span>
+                            </div>
+                            <div class="grid grid-cols-2 px-4 py-3 hover:bg-white transition">
+                                <span class="text-slate-500 font-semibold">Wildcard Mask (OSPF/ACL)</span>
+                                <span id="resWildcard" class="font-mono font-bold text-slate-700 text-right">0.0.0.255</span>
+                            </div>
+                            <div class="grid grid-cols-2 px-4 py-3 hover:bg-white transition">
+                                <span class="text-slate-500 font-semibold">Range IP Host Valid (Pertama - Terakhir)</span>
+                                <span id="resRange" class="font-mono font-bold text-emerald-700 text-right">192.168.10.1 - 192.168.10.254</span>
+                            </div>
+                            <div class="grid grid-cols-2 px-4 py-3 hover:bg-white transition">
+                                <span class="text-slate-500 font-semibold">Jumlah Total Host / Valid</span>
+                                <span id="resTotalHosts" class="font-mono font-extrabold text-slate-800 text-right">256 Total / 254 Valid</span>
+                            </div>
+                            <div class="grid grid-cols-2 px-4 py-3 hover:bg-white transition">
+                                <span class="text-slate-500 font-semibold">Kelas IP & Jenis Alamat</span>
+                                <span id="resClass" class="font-mono font-bold text-asrigold-600 text-right">Kelas C (Private IP)</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-navy-950 border-t border-slate-800/80 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-tech-500/20 text-tech-400 flex items-center justify-center">
-                    <i data-lucide="network" class="w-4 h-4"></i>
+                <!-- B. KUIS KILAT TKJ INTERAKTIF (10 SOAL) -->
+                <div id="kuis-tkj" class="scroll-mt-36 lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-asrigold-500/20 text-asrigold-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-clipboard-question"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-base sm:text-lg">Kuis Kilat TKJ</h3>
+                                <p class="text-xs text-slate-400">10 Soal Pilihan Ganda & Pembahasan</p>
+                            </div>
+                        </div>
+                        <span id="quizProgressBadge" class="px-2.5 py-1 text-xs font-extrabold bg-asriblue-500/30 text-asriblue-400 border border-asriblue-400/30 rounded-lg">Soal 1/10</span>
+                    </div>
+
+                    <div id="quizContainer" class="p-6 flex-grow flex flex-col justify-between min-h-[380px]">
+                        <!-- Konten Kuis Dirender via JS -->
+                    </div>
                 </div>
-                <span class="text-sm font-bold text-white">Jurusan TKJ — SMK Banjar Asri Cimaung</span>
+
             </div>
-            <p class="text-xs text-slate-500 text-center sm:text-right">
-                &copy; 2026 Kompetensi Keahlian Teknik Komputer dan Jaringan. Kab. Bandung, Jawa Barat.
-            </p>
+        </section>
+
+    </main>
+
+    <!-- ==================== 5. FOOTER ==================== -->
+    <footer class="bg-navy-950 text-slate-300 border-t border-slate-800 mt-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                
+                <!-- Kolom 1: Kedua Logo & Identitas Sekolah -->
+                <div class="md:col-span-5 flex items-center gap-4">
+                    <div class="flex items-center gap-2 flex-shrink-0 bg-white/5 p-2 rounded-2xl border border-white/10">
+                        <svg class="w-12 h-12 sm:w-14 sm:h-14" role="img" aria-label="Logo Yayasan Tri Karya Pembangunan Banjar Asri">
+                            <use href="#logo-yayasan"></use>
+                        </svg>
+                        <svg class="w-12 h-12 sm:w-14 sm:h-14" role="img" aria-label="Logo Jurusan TKJ SMK Banjar Asri Cimaung">
+                            <use href="#logo-tkj"></use>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-extrabold text-base leading-snug">Teknik Komputer dan Jaringan (TKJ)</h4>
+                        <p class="text-xs text-asrigold-400 font-semibold mt-0.5">SMK Banjar Asri Cimaung</p>
+                        <p class="text-xs text-slate-400 mt-1">Yayasan Tri Karya Pembangunan &bull; Kab. Bandung, Jawa Barat</p>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Tautan Navigasi Cepat -->
+                <div class="md:col-span-4 flex flex-wrap gap-x-5 gap-y-2 md:justify-center text-xs font-bold">
+                    <button type="button" onclick="filterByClassFromFooter('all')" class="hover:text-asrigold-400 transition">Semua Materi</button>
+                    <button type="button" onclick="filterByClassFromFooter('X')" class="hover:text-asrigold-400 transition">Kelas X</button>
+                    <button type="button" onclick="filterByClassFromFooter('XI')" class="hover:text-asrigold-400 transition">Kelas XI</button>
+                    <button type="button" onclick="filterByClassFromFooter('XII')" class="hover:text-asrigold-400 transition">Kelas XII</button>
+                    <a href="#kalkulator-subnet" class="hover:text-asrigold-400 transition">Kalkulator IPv4</a>
+                    <a href="#kuis-tkj" class="hover:text-asrigold-400 transition">Kuis TKJ</a>
+                </div>
+
+                <!-- Kolom 3: Hak Cipta -->
+                <div class="md:col-span-3 md:text-right text-xs text-slate-400 space-y-1">
+                    <p class="font-bold text-slate-200">Portal Belajar TKJ</p>
+                    <p>&copy; 2026 SMK Banjar Asri Cimaung. Seluruh hak cipta dilindungi.</p>
+                </div>
+
+            </div>
         </div>
     </footer>
 
-    <!-- ==================== MODAL DETAIL SILABUS MATERI ==================== -->
-    <div id="materi-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/85 backdrop-blur-sm">
-        <div class="bg-navy-900 border border-slate-700 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl transform transition-all">
-            <!-- Modal Header -->
-            <div class="sticky top-0 bg-navy-900/95 backdrop-blur-md px-6 py-5 border-b border-slate-800 flex items-start justify-between gap-4 z-10">
-                <div>
-                    <div class="flex flex-wrap items-center gap-2 mb-2">
-                        <span id="modal-grade" class="px-2.5 py-0.5 rounded-md bg-tech-500/20 text-tech-400 font-mono text-xs font-bold">KELAS XI</span>
-                        <span id="modal-category" class="px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 text-xs font-medium">Infrastruktur Jaringan</span>
-                    </div>
-                    <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white">Judul Materi</h3>
-                </div>
-                <button id="close-modal-btn" aria-label="Tutup Modal" class="p-2 rounded-xl bg-navy-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
+    <!-- ==================== 3. MODAL DETAIL MATERI & SIMULASI CLI ==================== -->
+    <div id="materialModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modalTitle" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div id="modalBackdrop" class="fixed inset-0 bg-navy-950/80 backdrop-blur-sm transition-opacity"></div>
 
-            <!-- Modal Body -->
-            <div class="p-6 space-y-6">
-                <div>
-                    <h4 class="text-xs font-mono uppercase tracking-wider text-tech-400 mb-2">Deskripsi Kompetensi</h4>
-                    <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed"></p>
-                </div>
-
-                <!-- Topik Silabus -->
-                <div>
-                    <h4 class="text-xs font-mono uppercase tracking-wider text-tech-400 mb-3">Pokok Bahasan / Silabus Utama</h4>
-                    <ul id="modal-syllabus" class="space-y-2.5">
-                        <!-- Rendered dynamically -->
-                    </ul>
-                </div>
-
-                <!-- Praktikum & Tools -->
-                <div class="grid sm:grid-cols-2 gap-4 pt-2">
-                    <div class="p-4 rounded-2xl bg-navy-950 border border-slate-800">
-                        <h5 class="text-xs font-mono text-emerald-400 uppercase mb-2 flex items-center gap-1.5">
-                            <i data-lucide="terminal" class="w-4 h-4"></i> Proyek Praktikum Lab
-                        </h5>
-                        <p id="modal-lab" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-navy-950 border border-slate-800">
-                        <h5 class="text-xs font-mono text-blue-400 uppercase mb-2 flex items-center gap-1.5">
-                            <i data-lucide="cpu" class="w-4 h-4"></i> Perangkat & Software
-                        </h5>
-                        <div id="modal-tools" class="flex flex-wrap gap-1.5">
-                            <!-- Rendered dynamically -->
+        <!-- Modal Dialog Container -->
+        <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+            <div class="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all">
+                
+                <!-- Modal Header -->
+                <div class="bg-navy-900 text-white px-6 py-5 flex items-start justify-between gap-4 border-b border-slate-800">
+                    <div class="flex items-start gap-3.5">
+                        <div id="modalIconBox" class="w-12 h-12 rounded-xl bg-asriblue-500/20 text-asriblue-400 flex items-center justify-center text-xl flex-shrink-0 mt-0.5">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span id="modalClassBadge" class="px-2.5 py-0.5 text-xs font-extrabold rounded-md bg-asrigold-500 text-navy-950">Kelas XI</span>
+                                <span id="modalCategoryBadge" class="text-xs text-asriblue-400 font-bold">Administrasi Infrastruktur Jaringan</span>
+                            </div>
+                            <h3 id="modalTitle" class="text-lg sm:text-2xl font-black text-white leading-snug">Judul Materi</h3>
                         </div>
                     </div>
+                    <button type="button" id="closeModalBtn" class="p-2 rounded-xl bg-navy-800 hover:bg-slate-700 text-slate-300 hover:text-white transition" title="Tutup Modal">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
                 </div>
-            </div>
 
-            <!-- Modal Footer -->
-            <div class="px-6 py-4 bg-navy-950/60 border-t border-slate-800 flex justify-end">
-                <button id="close-modal-footer-btn" class="px-5 py-2.5 rounded-xl bg-tech-500 hover:bg-tech-400 text-navy-950 font-bold text-sm transition-colors">
-                    Tutup Silabus
-                </button>
+                <!-- Modal Body -->
+                <div class="p-6 max-h-[75vh] overflow-y-auto space-y-6 text-slate-700">
+                    
+                    <!-- A. Tujuan Pembelajaran -->
+                    <div class="bg-sky-50/90 border border-sky-200 rounded-xl p-4">
+                        <h4 class="text-sm font-extrabold text-navy-900 flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-bullseye text-asriblue-600"></i>
+                            <span>Tujuan Pembelajaran</span>
+                        </h4>
+                        <ul id="modalObjectives" class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc list-inside">
+                            <!-- Diisi via JS -->
+                        </ul>
+                    </div>
+
+                    <!-- B. Ringkasan Teori Terstruktur -->
+                    <div>
+                        <h4 class="text-base font-extrabold text-navy-900 flex items-center gap-2 mb-2.5">
+                            <i class="fa-solid fa-book-open text-asrigold-600"></i>
+                            <span>Ringkasan Teori Terstruktur</span>
+                        </h4>
+                        <div id="modalTheory" class="text-xs sm:text-sm leading-relaxed space-y-2.5 text-slate-600">
+                            <!-- Diisi via JS -->
+                        </div>
+                    </div>
+
+                    <!-- C. Contoh Skrip Konfigurasi CLI Nyata + Tombol Salin Kode -->
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h4 class="text-base font-extrabold text-navy-900 flex items-center gap-2">
+                                <i class="fa-solid fa-terminal text-emerald-600"></i>
+                                <span id="modalCodeTitle">Contoh Skrip Konfigurasi CLI</span>
+                            </h4>
+                            <button type="button" id="copyCodeBtn" onclick="copyModalCode()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-navy-900 hover:bg-asriblue-600 text-white text-xs font-bold shadow-sm transition">
+                                <i id="copyBtnIcon" class="fa-regular fa-copy"></i>
+                                <span id="copyBtnText">Salin Kode</span>
+                            </button>
+                        </div>
+                        <div class="relative rounded-xl bg-navy-950 border border-slate-800 p-4 overflow-x-auto shadow-inner">
+                            <pre><code id="modalCodeBlock" class="font-mono text-xs sm:text-sm text-emerald-400 leading-relaxed whitespace-pre"></code></pre>
+                        </div>
+                    </div>
+
+                    <!-- D. Langkah Kerja Praktikum Lab -->
+                    <div>
+                        <h4 class="text-base font-extrabold text-navy-900 flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-flask text-asriblue-600"></i>
+                            <span>Langkah Kerja Praktikum Lab TKJ SMK Banjar Asri</span>
+                        </h4>
+                        <ol id="modalLabSteps" class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                            <!-- Diisi via JS -->
+                        </ol>
+                    </div>
+
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 text-xs text-slate-500 font-semibold">
+                        <svg class="w-6 h-6 flex-shrink-0"><use href="#logo-tkj"></use></svg>
+                        <span>Lab TKJ SMK Banjar Asri Cimaung</span>
+                    </div>
+                    <button type="button" id="closeModalFooterBtn" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold transition">
+                        Tutup Modul
+                    </button>
+                </div>
+
             </div>
         </div>
     </div>
 
-    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
     <script>
-        // Data Lengkap Materi TKJ SMK Banjar Asri (Kelas X, XI, XII)
-        const materiTKJ = [
+        // ==================== 1. DATABASE 12 MATERI TKJ (KELAS X, XI, XII) ====================
+        const tkjMaterials = [
+            // --- KELAS X (DASAR KEJURUAN) ---
             {
-                id: 1,
-                grade: "X",
-                category: "Jaringan Dasar",
-                icon: "cable",
-                title: "Dasar-Dasar Teknik Jaringan Komputer & Telekomunikasi",
-                summary: "Pengenalan arsitektur jaringan, model OSI & TCP/IP, pengalamatan IPv4/IPv6, subnetting, serta teknik pengkabelan UTP & dasar Fiber Optik.",
-                syllabus: [
-                    "Konsep dasar jaringan LAN, MAN, WAN, dan Topologi Jaringan",
-                    "Analisis 7 Layer Model OSI dan Protokol TCP/IP",
-                    "Perhitungan IP Address Kelas A, B, C, Subnetting (CIDR & VLSM)",
-                    "Teknik Crimping Kabel UTP (Straight & Cross) serta pengujian LAN Tester",
-                    "Pengenalan media transmisi nirkabel (Wi-Fi) dan gelombang radio"
+                id: 'x-1',
+                kelas: 'X',
+                kategori: 'Dasar Kejuruan TJKT',
+                judul: 'Perakitan Komputer & BIOS',
+                deskripsi: 'Identifikasi arsitektur hardware PC, prosedur K3 perakitan komputer, pengaturan BIOS/UEFI Boot Priority, serta analisis kode bunyi POST beep code.',
+                icon: 'fa-microchip',
+                tags: ['Hardware PC', 'BIOS/UEFI', 'POST Beep'],
+                tujuan: [
+                    'Mengidentifikasi fungsi dan spesifikasi komponen utama PC (CPU, Motherboard, RAM, Storage, PSU).',
+                    'Merakit unit komputer desktop sesuai standar keselamatan kerja (K3) dan manajemen kabel.',
+                    'Mengkonfigurasi BIOS/UEFI serta mendiagnosis kerusakan hardware melalui kode bunyi POST.'
                 ],
-                labProject: "Membangun jaringan Peer-to-Peer dan LAN kantor kecil menggunakan Switch dengan skema pembagian IP Subnetting VLSM.",
-                tools: ["Cisco Packet Tracer", "Crimping Tool", "Kabel UTP Cat6", "LAN Tester"]
+                teori: [
+                    'BIOS (Basic Input Output System) dan UEFI (Unified Extensible Firmware Interface) adalah firmware tertanam pada motherboard yang melakukan inisialisasi perangkat keras saat komputer pertama kali dinyalakan.',
+                    'Proses POST (Power-On Self-Test) memeriksa kesiapan RAM, kartu grafis, dan prosesor sebelum menyerahkan kendali ke bootloader sistem operasi.'
+                ],
+                codeTitle: 'Perintah Audit Hardware & Kesehatan Storage (Windows CMD / PowerShell)',
+                code: `# Mengecek informasi BIOS, Motherboard, dan Sistem Operasi\nsysteminfo | findstr /B /C:"OS Name" /C:"System Manufacturer" /C:"BIOS Version"\n\n# Mengecek slot, kapasitas, dan kecepatan RAM terpasang\nwmic memorychip get BankLabel, Capacity, Speed, Manufacturer\n\n# Mengecek status kesehatan Harddisk / SSD (S.M.A.R.T)\nwmic diskdrive get Model, InterfaceType, Status`,
+                praktikum: [
+                    'Siapkan peralatan obeng magnetik, pasta termal, dan gelang antistatik di meja kerja Lab Hardware.',
+                    'Pasang prosesor ke soket motherboard sesuai tanda segitiga emas, kunci tuas, oleskan pasta termal tipis, dan pasang heatsink.',
+                    'Pasang keping RAM pada slot DIMM hingga pengunci berbunyi klik, lalu dudukkan motherboard ke casing.',
+                    'Hubungkan kabel daya 24-pin ATX, 4/8-pin CPU, dan pin Front Panel (Power SW, Reset SW, HDD LED).',
+                    'Nyalakan PC, masuk ke menu BIOS/UEFI (Del/F2), dan atur First Boot Device ke USB Flashdisk.'
+                ]
             },
             {
-                id: 2,
-                grade: "X",
-                category: "Jaringan Dasar",
-                icon: "monitor-smartphone",
-                title: "Perakitan Komputer, Sistem Operasi & Troubleshooting",
-                summary: "Penguasaan arsitektur perangkat keras PC/Server, konfigurasi BIOS/UEFI, instalasi sistem operasi Windows & Linux, serta perawatan berkala.",
-                syllabus: [
-                    "Identifikasi komponen motherboard, prosesor, RAM, dan media penyimpanan NVMe/SSD",
-                    "Perakitan PC Workstation & manajemen kabel internal",
-                    "Konfigurasi BIOS/UEFI, partisi disk (GPT/MBR), dan Dual-Boot OS",
-                    "Instalasi & konfigurasi dasar Linux Debian/Ubuntu serta Windows",
-                    "Diagnosa kerusakan hardware menggunakan kode beep dan software diagnostik"
+                id: 'x-2',
+                kelas: 'X',
+                kategori: 'Dasar Kejuruan TJKT',
+                judul: 'Sistem Operasi & CLI Dasar',
+                deskripsi: 'Instalasi sistem operasi berbasis GUI & CLI (Windows & Linux Debian/Ubuntu), manajemen partisi disk, struktur direktori Linux, dan hak akses file.',
+                icon: 'fa-terminal',
+                tags: ['Linux Debian', 'CLI Dasar', 'File Permission'],
+                tujuan: [
+                    'Memahami skema partisi MBR vs GPT dan sistem berkas NTFS, FAT32, serta ext4.',
+                    'Melakukan instalasi Linux Debian/Ubuntu dan Windows menggunakan media bootable USB.',
+                    'Menguasai perintah dasar terminal Linux untuk navigasi direktori, manipulasi file, dan chmod.'
                 ],
-                labProject: "Merakit unit PC dari nol, melakukan instalasi Dual-Boot Windows & Linux Ubuntu, serta optimasi performa sistem.",
-                tools: ["PC Hardware Kit", "VirtualBox", "Linux Ubuntu", "Windows OS"]
+                teori: [
+                    'Sistem operasi Linux menggunakan struktur hierarki direktori tunggal yang berawal dari root (/) seperti /etc untuk konfigurasi, /var/www untuk web, dan /home untuk data pengguna.',
+                    'Penguasaan CLI (Command Line Interface) sangat krusial bagi administrator jaringan karena server produksi umumnya berjalan tanpa antarmuka grafis.'
+                ],
+                codeTitle: 'Perintah Dasar Navigasi & Manajemen File Linux Debian',
+                code: `# Menampilkan lokasi direktori aktif dan daftar isi lengkap\npwd\nls -lh\n\n# Membuat direktori kerja praktikum dan berpindah ke dalamnya\nmkdir -p ~/praktikum_tkj/modul_cli\ncd ~/praktikum_tkj/modul_cli\n\n# Membuat file konfigurasi dan mengatur hak akses (rwxr-xr-x)\ntouch catatan_lab.txt\nchmod 755 catatan_lab.txt\n\n# Memeriksa penggunaan ruang disk dan memori RAM\ndf -h\nfree -m`,
+                praktikum: [
+                    'Buat media instalasi bootable Linux Debian 12 menggunakan Rufus dengan skema partisi GPT.',
+                    'Instal Debian 12 pada VirtualBox/PC Lab dengan memisahkan partisi root (/) dan swap.',
+                    'Masuk ke terminal CLI, buat struktur folder kelas TKJ, dan salin file menggunakan perintah cp dan mv.',
+                    'Praktikkan pengubahan kepemilikan file (chown) dan hak akses (chmod) antar pengguna.'
+                ]
             },
             {
-                id: 3,
-                grade: "XI",
-                category: "Infrastruktur Jaringan",
-                icon: "router",
-                title: "Administrasi Infrastruktur Jaringan (MikroTik & Cisco)",
-                summary: "Konfigurasi routing statis dan dinamis, manajemen bandwidth, VLAN pada manageable switch, serta hotspot gateway berbasis MikroTik RouterOS.",
-                syllabus: [
-                    "Konfigurasi dasar MikroTik RouterOS (IP Address, NAT Masquerade, DHCP Server)",
-                    "Manajemen Bandwidth menggunakan Simple Queue dan Queue Tree (PCQ)",
-                    "Konfigurasi VLAN (Virtual LAN) & Trunking pada Cisco Switch dan MikroTik",
-                    "Implementasi Static Routing dan Dynamic Routing (OSPF)",
-                    "Pembuatan sistem Login Hotspot Voucher & User Manager"
+                id: 'x-3',
+                kelas: 'X',
+                kategori: 'Dasar Kejuruan TJKT',
+                judul: 'Dasar Jaringan Komputer & Model OSI',
+                deskripsi: 'Perbandingan model referensi OSI 7 Layer dan TCP/IP, fungsi perangkat keras jaringan (Hub, Switch, Router), serta praktik crimping kabel UTP T568A/T568B.',
+                icon: 'fa-ethernet',
+                tags: ['OSI 7 Layer', 'Kabel UTP', 'Crimping RJ45'],
+                tujuan: [
+                    'Menjelaskan fungsi setiap lapisan pada model OSI 7 Layer beserta protokol yang bekerja di dalamnya.',
+                    'Membedakan cara kerja Switch (Layer 2 - MAC Address) dan Router (Layer 3 - IP Address).',
+                    'Membuat kabel jaringan UTP Straight-Through dan Cross-Over sesuai standar TIA/EIA-568.'
                 ],
-                labProject: "Merancang gateway internet sekolah dengan pemisahan jaringan Guru, Siswa (Hotspot), dan Lab menggunakan VLAN dan limitasi bandwidth.",
-                tools: ["MikroTik RB750Gr3/RB941", "Cisco Catalyst Switch", "Winbox", "Cisco Packet Tracer"]
+                teori: [
+                    'Model OSI membagi komunikasi jaringan menjadi 7 lapisan: Physical, Data Link, Network, Transport, Session, Presentation, dan Application.',
+                    'Standar urutan warna T568B (Putih-Oranye, Oranye, Putih-Hijau, Biru, Putih-Biru, Hijau, Putih-Cokelat, Cokelat) digunakan di kedua ujung untuk membuat kabel Straight-Through.'
+                ],
+                codeTitle: 'Standar Pengkabelan T568B & Diagnostik Layer 1–3',
+                code: `# Urutan Warna Kabel UTP Standar EIA/TIA-568B:\n# Pin 1: Putih Oranye  | Pin 5: Putih Biru\n# Pin 2: Oranye        | Pin 6: Hijau\n# Pin 3: Putih Hijau   | Pin 7: Putih Cokelat\n# Pin 4: Biru          | Pin 8: Cokelat\n\n# Mengecek MAC Address (Layer 2) dan IP Address (Layer 3)\nipconfig /all          # Pada Windows\nip addr show           # Pada Linux\n\n# Menguji konektivitas ICMP Echo (Layer 3)\nping 192.168.1.1 -n 4`,
+                praktikum: [
+                    'Potong kabel UTP Cat5e/Cat6 sepanjang 1,5 meter dan kupas kulit luar kabel sepanjang 2 cm dengan tang crimping.',
+                    'Susun ke-8 urat kabel sesuai standar T568B, ratakan ujung tembaga, dan masukkan ke konektor RJ-45.',
+                    'Kunci konektor menggunakan tang crimping hingga terdengar bunyi klik.',
+                    'Uji kedua ujung kabel pada LAN Tester dan pastikan indikator LED 1 hingga 8 menyala berurutan.'
+                ]
             },
             {
-                id: 4,
-                grade: "XI",
-                category: "Administrasi Sistem",
-                icon: "server",
-                title: "Administrasi Sistem Jaringan (Linux Debian Server)",
-                summary: "Instalasi, konfigurasi, dan pemeliharaan berbagai layanan server berbasis sistem operasi Linux Debian menggunakan Command Line Interface (CLI).",
-                syllabus: [
-                    "Manajemen hak akses file, user, group, dan konfigurasi jaringan via CLI Linux",
-                    "Instalasi & konfigurasi Remote Server (SSH) dengan autentikasi SSH Key",
-                    "Konfigurasi DNS Server (Bind9) dan Web Server (Apache2 / Nginx)",
-                    "Konfigurasi DHCP Server, FTP Server, dan File Sharing (Samba)",
-                    "Instalasi Database Server (MariaDB) dan Control Panel Hosting"
+                id: 'x-4',
+                kelas: 'X',
+                kategori: 'Dasar Kejuruan TJKT',
+                judul: 'Pengalamatan IPv4 & Subnetting',
+                deskripsi: 'Konsep IPv4 32-bit, pembagian kelas IP, IP Public vs Private (RFC 1918), konversi biner-desimal, serta perhitungan subnetting CIDR dan VLSM.',
+                icon: 'fa-calculator',
+                tags: ['IPv4', 'Subnetting CIDR', 'VLSM'],
+                tujuan: [
+                    'Membedakan blok IP Private Kelas A (10.0.0.0/8), Kelas B (172.16.0.0/12), dan Kelas C (192.168.0.0/16).',
+                    'Menghitung Network ID, Broadcast ID, Subnet Mask, dan Range Host Valid dari notasi CIDR.',
+                    'Merancang pembagian subnet efisien sesuai kebutuhan jumlah host menggunakan teknik VLSM.'
                 ],
-                labProject: "Membangun server lokal mandiri di Linux Debian 12 yang melayani domain lokal, website profil kelas, dan penyimpanan file bersama.",
-                tools: ["Debian 12 Linux", "Proxmox VE", "PuTTY / Terminal", "Nginx & Bind9"]
+                teori: [
+                    'Setiap alamat IPv4 terdiri dari 32 bit yang dipisahkan menjadi 4 oktet. Prefix CIDR (seperti /26) menunjukkan jumlah bit 1 pada Subnet Mask yang berfungsi sebagai identitas jaringan (Network ID).',
+                    'Jumlah host yang dapat dipakai pada suatu subnet dihitung dengan rumus (2^h) - 2, di mana h adalah sisa bit 0 untuk bagian host.'
+                ],
+                codeTitle: 'Konfigurasi IPv4 Statis & Pemeriksaan Tabel Routing',
+                code: `# Konfigurasi IP Address statis pada Linux Debian (/etc/network/interfaces)\nauto eth0\niface eth0 inet static\n    address 192.168.10.14\n    netmask 255.255.255.240\n    gateway 192.168.10.1\n    dns-nameservers 8.8.8.8 1.1.1.1\n\n# Menerapkan konfigurasi jaringan baru\nsudo systemctl restart networking\nip route show`,
+                praktikum: [
+                    'Kerjakan studi kasus pembagian IP untuk 3 ruang lab SMK Banjar Asri (Lab 1: 60 host, Lab 2: 28 host, Ruang Guru: 12 host).',
+                    'Cocokkan hasil perhitungan manualmu menggunakan Kalkulator Subnetting IPv4 pada bagian Mini Lab di bawah.',
+                    'Terapkan hasil pengalamatan IP tersebut pada simulasi jaringan di Cisco Packet Tracer dan lakukan uji ping antar segmen.'
+                ]
+            },
+
+            // --- KELAS XI (ADMINISTRASI INFRASTRUKTUR & SISTEM) ---
+            {
+                id: 'xi-1',
+                kelas: 'XI',
+                kategori: 'Administrasi Infrastruktur Jaringan',
+                judul: 'Administrasi Infrastruktur Jaringan (MikroTik Routing & NAT)',
+                deskripsi: 'Konfigurasi dasar RouterOS via Winbox & CLI, DHCP Client & Server, Firewall NAT Masquerade, serta Routing Statis & Dinamis (OSPF).',
+                icon: 'fa-route',
+                tags: ['MikroTik RouterOS', 'NAT Masquerade', 'Static Routing'],
+                tujuan: [
+                    'Menghubungkan jaringan lokal (LAN) ke internet melalui Router MikroTik menggunakan Firewall NAT Masquerade.',
+                    'Mengkonfigurasi layanan DHCP Server agar komputer klien memperoleh alamat IP secara otomatis.',
+                    'Membangun komunikasi antar jaringan berbeda router menggunakan Static Routing dan OSPF.'
+                ],
+                teori: [
+                    'NAT (Network Address Translation) dengan action=masquerade pada chain=srcnat memungkinkan seluruh perangkat klien ber-IP Private mengakses internet menggunakan satu IP Public yang terpasang pada interface WAN router.',
+                    'Static Routing bekerja dengan mendaftarkan jaringan tujuan (Dst. Address) beserta alamat router lompatan berikutnya (Gateway) secara manual pada tabel routing.'
+                ],
+                codeTitle: 'Skrip Konfigurasi Dasar Gateway Internet & Static Route MikroTik CLI',
+                code: `# 1. Mengatur identitas router laboratorium\n/system identity set name=R1-TKJ-BanjarAsri\n\n# 2. Mengatur IP Address pada interface LAN (ether2)\n/ip address add address=192.168.20.1/24 interface=ether2 comment="Jaringan-LAN"\n\n# 3. Meminta IP otomatis dari ISP pada interface WAN (ether1)\n/ip dhcp-client add interface=ether1 disabled=no\n\n# 4. Mengaktifkan Firewall NAT Masquerade untuk akses internet klien\n/ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade\n\n# 5. Menambahkan Static Route menuju jaringan cabang\n/ip route add dst-address=192.168.30.0/24 gateway=10.10.10.2`,
+                praktikum: [
+                    'Lakukan System -> Reset Configuration (No Default Configuration) pada RouterBoard MikroTik.',
+                    'Akses router melalui Winbox menggunakan MAC Address, lalu atur DHCP Client pada ether1 (WAN) dan IP Statis pada ether2 (LAN).',
+                    'Jalankan wizard DHCP Server Setup pada ether2 dan aktifkan NAT Masquerade di IP -> Firewall -> NAT.',
+                    'Uji konektivitas internet pada PC klien melalui terminal ping 8.8.8.8 dan browser.'
+                ]
             },
             {
-                id: 5,
-                grade: "XI",
-                category: "Layanan Jaringan",
-                icon: "phone-call",
-                title: "Teknologi Layanan Jaringan & Komunikasi VoIP",
-                summary: "Pemahaman komunikasi data, standar protokol komunikasi, serta pembangunan server telepon digital berbasis IP (VoIP) menggunakan Asterisk/Briker.",
-                syllabus: [
-                    "Analisis ragam aplikasi komunikasi data dan standar protokol SIP/H.323",
-                    "Konsep kerja Private Branch Exchange (PBX) dan VoIP",
-                    "Instalasi dan konfigurasi Server Softswitch berbasis Asterisk / Briker IPPBX",
-                    "Konfigurasi ekstensi dial-plan dan integrasi dengan IP Phone / Softphone",
-                    "Analisis kualitas layanan jaringan (QoS) untuk trafik suara dan video"
+                id: 'xi-2',
+                kelas: 'XI',
+                kategori: 'Administrasi Infrastruktur Jaringan',
+                judul: 'Manajemen Bandwidth & Hotspot MikroTik',
+                deskripsi: 'Pengaturan limitasi kecepatan internet menggunakan Simple Queue & Queue Tree (PCQ), serta pembangunan Captive Portal Hotspot Voucher sekolah.',
+                icon: 'fa-gauge-high',
+                tags: ['Simple Queue', 'PCQ', 'Hotspot Captive Portal'],
+                tujuan: [
+                    'Mengatur alokasi bandwidth unggah dan unduh secara adil bagi setiap klien menggunakan Simple Queue dan PCQ.',
+                    'Membangun server Hotspot Captive Portal lengkap dengan halaman login khusus SMK Banjar Asri.',
+                    'Membuat profil pengguna Hotspot dengan pembatasan waktu akses dan kecepatan transfer data.'
                 ],
-                labProject: "Membangun jaringan telepon internal antar ruang praktik menggunakan Server VoIP dan aplikasi Zoiper di smartphone/PC.",
-                tools: ["Briker IPPBX", "Asterisk", "Zoiper Softphone", "Wireshark"]
+                teori: [
+                    'Manajemen bandwidth mencegah monopoli trafik oleh satu pengguna (misalnya saat mengunduh file besar) sehingga koneksi tetap stabil bagi pengguna lain.',
+                    'Fitur Hotspot MikroTik mengautentikasi pengguna melalui halaman web login (Captive Portal) sebelum memberikan izin akses internet.'
+                ],
+                codeTitle: 'Skrip Simple Queue & Setup User Profile Hotspot MikroTik',
+                code: `# 1. Membatasi bandwidth jaringan Lab Siswa (Upload 3 Mbps / Download 10 Mbps)\n/queue simple add name="Limit-Lab-Siswa" target=192.168.20.0/24 max-limit=3M/10M\n\n# 2. Membuat profil user Hotspot dengan limitasi 2M/5M dan 1 perangkat per akun\n/ip hotspot user profile add name="Siswa-TKJ" rate-limit="2M/5M" shared-users=1 session-timeout=02:00:00\n\n# 3. Menambahkan akun pengguna Hotspot\n/ip hotspot user add name="siswa_asri" password="tkj2026" profile="Siswa-TKJ"\n\n# 4. Mengizinkan akses web sekolah tanpa login (Walled Garden)\n/ip hotspot walled-garden add dst-host=*smkbanjarasri.sch.id action=allow`,
+                praktikum: [
+                    'Aktifkan layanan Hotspot melalui menu IP -> Hotspot -> Hotspot Setup pada interface WLAN atau VLAN Hotspot.',
+                    'Tentukan DNS Name portal login (contoh: hotspot.smkbanjarasri.sch.id) dan buat akun user profil Siswa dan Guru.',
+                    'Terapkan Simple Queue untuk membatasi kecepatan unduh maksimal 5 Mbps per klien.',
+                    'Hubungkan smartphone ke Wi-Fi Hotspot, login melalui browser, dan uji kecepatan menggunakan Speedtest.'
+                ]
             },
             {
-                id: 6,
-                grade: "XII",
-                category: "Infrastruktur Jaringan",
-                icon: "sparkles",
-                title: "Teknologi Jaringan Berbasis Luas (WAN & Fiber Optik FTTH)",
-                summary: "Perancangan jaringan nirkabel jarak jauh (Point-to-Point) dan instalasi infrastruktur jaringan Fiber To The Home (FTTH) berkecepatan tinggi.",
-                syllabus: [
-                    "Perancangan jaringan Wireless Outdoor Point-to-Point (PtP) dan Point-to-Multipoint",
-                    "Pengenalan arsitektur jaringan Fiber Optik (OLT, ODC, ODP, ONT/ONU)",
-                    "Teknik pengupasan kabel fiber optik dan penyambungan menggunakan Fusion Splicer",
-                    "Pengukuran redaman cahaya menggunakan Optical Power Meter (OPM) dan OTDR",
-                    "Konfigurasi PPPoE Server pada MikroTik untuk distribusi internet pelanggan"
+                id: 'xi-3',
+                kelas: 'XI',
+                kategori: 'Administrasi Sistem Jaringan',
+                judul: 'Administrasi Sistem Jaringan (Linux Debian: DNS Bind9 & Web Server)',
+                deskripsi: 'Instalasi dan konfigurasi layanan server jaringan pada Linux Debian: DNS Server (Bind9), Web Server (Apache2 & Nginx), Virtual Host, serta SSL/HTTPS.',
+                icon: 'fa-server',
+                tags: ['Debian Server', 'DNS Bind9', 'Apache2 & Nginx'],
+                tujuan: [
+                    'Mengkonfigurasi DNS Server lokal menggunakan paket Bind9 untuk menerjemahkan domain ke alamat IP.',
+                    'Membangun Web Server menggunakan Apache2 atau Nginx untuk menayangkan aplikasi web lokal.',
+                    'Mengelola Virtual Host agar satu server dapat melayani beberapa nama domain sekaligus.'
                 ],
-                labProject: "Simulasi instalasi jaringan ISP FTTH mulai dari penyambungan kabel FO di ODP hingga aktivasi internet PPPoE di modem ONT.",
-                tools: ["Fusion Splicer", "OTDR & OPM", "Kabel Dropcore FO", "ONT & MikroTik"]
+                teori: [
+                    'DNS (Domain Name System) bekerja pada port 53 untuk memetakan nama domain (Forward Zone) ke IP Address dan sebaliknya (Reverse Zone).',
+                    'Apache2 dan Nginx adalah perangkat lunak Web Server yang melayani permintaan protokol HTTP (port 80) dan HTTPS (port 443).'
+                ],
+                codeTitle: 'Konfigurasi DNS Bind9 & Web Server Apache2 pada Linux Debian',
+                code: `# Instalasi paket DNS Bind9 dan Web Server Apache2\nsudo apt update && sudo apt install bind9 apache2 dnsutils -y\n\n# Tambahkan deklarasi zona di /etc/bind/named.conf.local\ncat << 'EOF' | sudo tee -a /etc/bind/named.conf.local\nzone "smkbanjarasri.local" {\n    type master;\n    file "/etc/bind/db.banjarasri";\n};\nEOF\n\n# Restart layanan Bind9 dan Apache2\nsudo systemctl restart bind9 apache2\n\n# Uji resolusi nama domain\nnslookup portal.smkbanjarasri.local 127.0.0.1`,
+                praktikum: [
+                    'Konfigurasi IP Statis pada server Debian (misalnya 192.168.100.10/24).',
+                    'Instal paket bind9, buat file zona forward db.banjarasri dengan record A untuk domain smkbanjarasri.local dan subdomain portal.',
+                    'Instal apache2 dan ubah halaman default di /var/www/html/index.html dengan profil jurusan TKJ.',
+                    'Arahkan DNS Server pada pengaturan jaringan PC klien ke IP Server Debian dan buka domain melalui browser.'
+                ]
             },
             {
-                id: 7,
-                grade: "XII",
-                category: "Keamanan Jaringan",
-                icon: "shield-alert",
-                title: "Keamanan Jaringan & Firewall Enterprise",
-                summary: "Analisis kerentanan sistem jaringan, implementasi firewall berlapis, VPN terenkripsi antar cabang, serta sistem deteksi intrusi.",
-                syllabus: [
-                    "Analisis ancaman siber (DDoS, Man-in-the-Middle, Brute Force, Phishing)",
-                    "Konfigurasi Firewall Filter Rules, Raw, dan Address List pada MikroTik & Linux UFW",
-                    "Implementasi Virtual Private Network (VPN) Site-to-Site (L2TP/IPSec, WireGuard)",
-                    "Pengamanan jaringan Wi-Fi (WPA2/WPA3 Enterprise & MAC Filtering)",
-                    "Monitoring trafik jaringan real-time menggunakan The Dude, Zabbix, atau Grafana"
+                id: 'xi-4',
+                kelas: 'XI',
+                kategori: 'Teknologi Jaringan Berbasis Luas',
+                judul: 'Teknologi Jaringan Berbasis Luas (WAN & Fiber Optik)',
+                deskripsi: 'Arsitektur jaringan WAN, teknologi jaringan akses Fiber To The Home (FTTH GPON), teknik penyambungan Fusion Splicer, serta pengukuran redaman OPM & OTDR.',
+                icon: 'fa-bolt',
+                tags: ['WAN', 'Fiber Optik FTTH', 'Fusion Splicer'],
+                tujuan: [
+                    'Memahami arsitektur jaringan WAN dan komponen perangkat FTTH (OLT, ODC, ODP, Passive Splitter, ONT).',
+                    'Melakukan penyambungan kabel serat optik dengan nilai redaman rendah menggunakan Fusion Splicer.',
+                    'Mengukur kekuatan daya sinyal optik (dBm) menggunakan Optical Power Meter (OPM).'
                 ],
-                labProject: "Mengamankan server dan router dari serangan port scanning serta menghubungkan dua jaringan lokal berbeda melalui jalur VPN terenkripsi.",
-                tools: ["MikroTik Firewall", "WireGuard VPN", "Wireshark", "Zabbix Monitoring"]
+                teori: [
+                    'Serat optik mentransmisikan data dalam bentuk pulsa cahaya melalui inti kaca (Core) yang dibungkus lapisan pemantul (Cladding), sehingga memiliki bandwidth sangat besar dan kebal gangguan elektromagnetik.',
+                    'Dalam jaringan FTTH, sinyal optik dari OLT di sentral dibagi menggunakan Passive Splitter menuju perangkat ONT di lokasi pelanggan dengan standar redaman ideal antara -15 dBm hingga -24 dBm.'
+                ],
+                codeTitle: 'Standar Redaman Sinyal Optik FTTH & Perintah Diagnostik ONT/OLT',
+                code: `# Standar Baku Mutu Redaman Terima (RX Power) pada ONT:\n# -15 dBm s/d -22 dBm  => Sangat Baik (Optimal)\n# -23 dBm s/d -25 dBm  => Cukup Baik (Batas Toleransi)\n# < -27 dBm            => Redaman Tinggi / LOS (Loss of Signal)\n\n# Contoh perintah pengecekan status optik pada terminal OLT GPON:\nshow gpon onu state gpon-olt_1/1/1\nshow pon power attenuation gpon-onu_1/1/1:1`,
+                praktikum: [
+                    'Siapkan kabel dropcore fiber optik, protection sleeve, stripper, fiber cleaver, alkohol 96%, dan Fusion Splicer.',
+                    'Kupas jaket dan coating kabel FO, bersihkan inti serat dengan tisu alkohol, lalu potong presisi dengan Cleaver.',
+                    'Lakukan penyambungan otomatis pada Fusion Splicer hingga estimasi loss <= 0.02 dB, lalu panaskan sleeve pelindung.',
+                    'Ukur hasil sambungan menggunakan sumber cahaya (OLS) dan Optical Power Meter (OPM).'
+                ]
+            },
+
+            // --- KELAS XII (LAYANAN JARINGAN & KEAMANAN) ---
+            {
+                id: 'xii-1',
+                kelas: 'XII',
+                kategori: 'Teknologi Layanan Jaringan',
+                judul: 'Teknologi Layanan Jaringan (VoIP Server Asterisk)',
+                deskripsi: 'Konsep komunikasi suara digital melalui protokol IP, cara kerja protokol SIP (port 5060) & RTP, serta pembangunan server IP-PBX menggunakan Asterisk.',
+                icon: 'fa-phone-volume',
+                tags: ['VoIP IP-PBX', 'Asterisk', 'Protokol SIP/RTP'],
+                tujuan: [
+                    'Menjelaskan proses konversi sinyal suara analog menjadi paket digital (Codec G.711 / GSM) pada jaringan VoIP.',
+                    'Mengkonfigurasi nomor ekstensi pengguna dan dialplan pada server VoIP Asterisk.',
+                    'Melakukan pengujian panggilan suara antar klien softphone (Zoiper/Linphone) dalam jaringan lokal.'
+                ],
+                teori: [
+                    'VoIP (Voice over Internet Protocol) menggunakan protokol SIP (Session Initiation Protocol) pada port UDP/TCP 5060 untuk pensinyalan panggilan (membangun dan memutus sesi).',
+                    'Aliran paket suara secara real-time dikirimkan melalui protokol RTP (Real-time Transport Protocol) setelah sesi SIP terhubung.'
+                ],
+                codeTitle: 'Konfigurasi Ekstensi SIP & Dialplan Asterisk (/etc/asterisk/)',
+                code: `# 1. Konfigurasi akun ekstensi di /etc/asterisk/sip.conf\n[general]\nport=5060\nbindaddr=0.0.0.0\ncontext=tkj-banjarasri\n\n[2001]\ntype=friend\nhost=dynamic\nsecret=pass2001\n\n[2002]\ntype=friend\nhost=dynamic\nsecret=pass2002\n\n# 2. Konfigurasi aturan panggilan di /etc/asterisk/extensions.conf\n[tkj-banjarasri]\nexten => 2001,1,Dial(SIP/2001,20)\nexten => 2002,1,Dial(SIP/2002,20)`,
+                praktikum: [
+                    'Instal paket asterisk pada server Linux Debian di laboratorium.',
+                    'Daftarkan minimal 2 nomor ekstensi (2001 dan 2002) pada file sip.conf serta aturan dialplan pada extensions.conf.',
+                    'Muat ulang konfigurasi melalui konsol Asterisk (asterisk -rvvv -> sip reload & dialplan reload).',
+                    'Instal aplikasi softphone Zoiper pada 2 perangkat klien, login dengan ekstensi masing-masing, dan lakukan uji telepon.'
+                ]
             },
             {
-                id: 8,
-                grade: "XII",
-                category: "Administrasi Sistem",
-                icon: "cloud",
-                title: "Virtualisasi Server & Komputasi Awan (Cloud Computing)",
-                summary: "Penerapan teknologi virtualisasi Type-1 Hypervisor, containerisasi Docker, serta pengelolaan infrastruktur berbasis cloud modern.",
-                syllabus: [
-                    "Konsep Virtualisasi Server vs Bare-Metal dan pengenalan Cloud (IaaS, PaaS, SaaS)",
-                    "Instalasi & manajemen Virtual Machine menggunakan Proxmox Virtual Environment",
-                    "Konfigurasi Virtual Bridge, Storage Pool, Snapshot, dan High Availability",
-                    "Pengenalan Containerisasi aplikasi menggunakan Docker & Docker Compose",
-                    "Manajemen backup otomatis server ke penyimpanan cloud"
+                id: 'xii-2',
+                kelas: 'XII',
+                kategori: 'Keamanan Jaringan',
+                judul: 'Keamanan Jaringan (Firewall, IPTables & VPN)',
+                deskripsi: 'Analisis ancaman keamanan jaringan, mitigasi serangan Port Scanning & Brute Force menggunakan Firewall Filter MikroTik & Linux IPTables, serta konfigurasi VPN.',
+                icon: 'fa-shield-halved',
+                tags: ['Firewall & IPTables', 'VPN Tunnel', 'Keamanan Siber'],
+                tujuan: [
+                    'Mengidentifikasi berbagai jenis serangan jaringan seperti Port Scanning, DDoS Ping Flood, dan Brute Force.',
+                    'Menerapkan aturan Firewall Filter (Input, Forward, Output) pada MikroTik dan IPTables di Linux.',
+                    'Membangun terowongan VPN terenkripsi (L2TP/IPSec atau WireGuard) untuk komunikasi jarak jauh yang aman.'
                 ],
-                labProject: "Membangun cluster mini server virtual menggunakan Proxmox VE yang menjalankan beberapa server Linux dan container aplikasi secara bersamaan.",
-                tools: ["Proxmox VE", "Docker", "Linux CLI", "Virtual Switch"]
+                teori: [
+                    'Firewall bertindak sebagai dinding pertahanan yang menyaring lalu lintas paket data berdasarkan alamat IP sumber/tujuan, protokol, dan nomor port.',
+                    'VPN (Virtual Private Network) membungkus paket data dengan enkripsi kriptografi sehingga jaringan lokal sekolah dapat diakses dengan aman melalui jaringan internet publik.'
+                ],
+                codeTitle: 'Rule Proteksi Firewall MikroTik & Linux IPTables',
+                code: `# --- MIKROTIK: Deteksi & Blokir Port Scanner Otomatis ---\n/ip firewall filter add chain=input protocol=tcp psd=21,3s,3,1 action=add-src-to-address-list address-list="Port-Scanner" address-list-timeout=1d\n/ip firewall filter add chain=input src-address-list="Port-Scanner" action=drop\n\n# --- LINUX IPTABLES: Izinkan SSH, HTTP, HTTPS & Blokir Ping Flood ---\nsudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT\nsudo iptables -A INPUT -p tcp -m multiport --dports 80,443 -j ACCEPT\nsudo iptables -A INPUT -p icmp --icmp-type echo-request -m limit --limit 1/s -j ACCEPT`,
+                praktikum: [
+                    'Terapkan aturan Firewall Filter pada chain=input di MikroTik untuk memblokir pemindaian port (PSD) dan akses Winbox dari luar LAN.',
+                    'Lakukan uji pemindaian port menggunakan Nmap dari PC penguji dan verifikasi bahwa IP penguji otomatis masuk ke Address List pemblokiran.',
+                    'Konfigurasi VPN Server (L2TP/IPSec) di Router MikroTik dan hubungkan klien dari jaringan berbeda.'
+                ]
+            },
+            {
+                id: 'xii-3',
+                kelas: 'XII',
+                kategori: 'Komputasi Awan & Virtualisasi',
+                judul: 'Virtualisasi & Cloud Computing (Proxmox & Docker)',
+                deskripsi: 'Model layanan komputasi awan (IaaS, PaaS, SaaS), administrasi server virtualisasi hypervisor Proxmox VE, serta deployment container ringan menggunakan Docker.',
+                icon: 'fa-cloud',
+                tags: ['Proxmox VE', 'Docker Container', 'Cloud IaaS/PaaS'],
+                tujuan: [
+                    'Membedakan karakteristik layanan komputasi awan IaaS, PaaS, dan SaaS.',
+                    'Mengelola Virtual Machine (VM) dan Linux Container (LXC) pada platform hypervisor Proxmox VE.',
+                    'Menjalankan layanan aplikasi web terisolasi menggunakan perintah dasar Docker Engine.'
+                ],
+                teori: [
+                    'Hypervisor Type-1 seperti Proxmox VE berjalan langsung di atas perangkat keras server fisik (bare-metal) untuk membagi sumber daya CPU, RAM, dan Storage ke banyak mesin virtual.',
+                    'Docker mengemas aplikasi beserta seluruh dependensinya ke dalam unit standar bernama Container yang berbagi kernel sistem operasi host sehingga sangat hemat sumber daya.'
+                ],
+                codeTitle: 'Perintah Dasar Deployment & Manajemen Container Docker',
+                code: `# Memeriksa versi Docker dan daftar container aktif\ndocker --version\ndocker ps -a\n\n# Menjalankan Web Server Nginx di dalam container pada port 8080\ndocker run -d --name portal-tkj-container -p 8080:80 nginx:alpine\n\n# Memantau penggunaan CPU & Memori container secara langsung\ndocker stats --no-stream\n\n# Menghentikan dan menghapus container\ndocker stop portal-tkj-container && docker rm portal-tkj-container`,
+                praktikum: [
+                    'Buka antarmuka manajemen web Proxmox VE melalui browser pada port 8006 (https://IP-Proxmox:8006).',
+                    'Buat satu Virtual Machine baru berbasis Ubuntu Server dengan alokasi 2 vCPU, 2 GB RAM, dan 20 GB Disk.',
+                    'Instal Docker Engine di dalam Ubuntu Server, lalu jalankan container Nginx pada port 8080.',
+                    'Akses halaman web container tersebut melalui browser komputer klien.'
+                ]
+            },
+            {
+                id: 'xii-4',
+                kelas: 'XII',
+                kategori: 'Uji Kompetensi Keahlian',
+                judul: 'Persiapan Uji Kompetensi Keahlian (UKK) Paket TKJ',
+                deskripsi: 'Simulasi menyeluruh soal UKK TKJ: integrasi Router MikroTik, VLAN Managed Switch, NTP Client, Hotspot Voucher, Web Proxy/Firewall Blokir Situs, dan pengujian klien.',
+                icon: 'fa-award',
+                tags: ['UKK TKJ', 'VLAN & Trunk', 'Simulasi Ujian'],
+                tujuan: [
+                    'Mengintegrasikan konfigurasi Router, Managed Switch VLAN, dan Access Point dalam satu topologi ujian utuh.',
+                    'Mengkonfigurasi NTP Client, VLAN 802.1Q, DHCP Server multi-segmen, Hotspot, dan aturan blokir situs.',
+                    'Menyelesaikan pengujian seluruh indikator penilaian UKK secara akurat dan tepat waktu.'
+                ],
+                teori: [
+                    'Soal UKK Paket TKJ menguji kemampuan komprehensif siswa dalam membangun infrastruktur jaringan sekolah/kantor dari nol hingga siap pakai.',
+                    'Strategi pengerjaan terbaik adalah mengkonfigurasi secara berurutan: Koneksi WAN & NAT -> NTP Waktu -> VLAN & IP Address -> DHCP & Hotspot -> Firewall Blokir Konten -> Pengujian Klien.'
+                ],
+                codeTitle: 'Skrip Checklist Konfigurasi Inti Paket Soal UKK TKJ',
+                code: `# 1. Sinkronisasi Waktu Otomatis (NTP Client Indonesia)\n/system ntp client set enabled=yes servers=id.pool.ntp.org\n/system clock set time-zone-name=Asia/Jakarta\n\n# 2. Pembuatan Interface VLAN pada Port Trunk ether2\n/interface vlan add name=VLAN10-Guru vlan-id=10 interface=ether2\n/interface vlan add name=VLAN20-Siswa vlan-id=20 interface=ether2\n\n# 3. Blokir Akses Situs Tertentu Menggunakan Firewall Filter TLS Host\n/ip firewall filter add chain=forward protocol=tcp dst-port=443 tls-host=*situsdilarang.com action=drop comment="Blokir-Situs-UKK"`,
+                praktikum: [
+                    'Analisis lembar topologi soal UKK TKJ dan catat seluruh tabel alokasi IP, VLAN ID, dan aturan firewall.',
+                    'Konfigurasi Router MikroTik (WAN, NAT, NTP, VLAN 10 & VLAN 20, DHCP Server, dan Hotspot).',
+                    'Konfigurasi Managed Switch untuk port Trunk (ke Router) dan port Access (VLAN 10 ke PC Admin, VLAN 20 ke Access Point).',
+                    'Uji seluruh poin penilaian: ping internet, sinkronisasi jam router, login Hotspot di smartphone, dan pemblokiran situs.'
+                ]
             }
         ];
 
-        // State Filter
-        let currentGrade = "ALL";
-        let currentCategory = "ALL";
-        let searchQuery = "";
+        // ==================== 2. DATABASE 10 SOAL KUIS KILAT TKJ ====================
+        const quizQuestions = [
+            {
+                question: "Pada standar pengkabelan UTP TIA/EIA-568B, urutan warna kabel pada pin nomor 1 dan pin nomor 2 adalah...",
+                options: [
+                    "Putih Hijau dan Hijau",
+                    "Putih Oranye dan Oranye",
+                    "Putih Biru dan Biru",
+                    "Putih Cokelat dan Cokelat"
+                ],
+                answer: 1,
+                explanation: "Standar T568B diawali dengan Putih Oranye pada pin 1 dan Oranye pada pin 2."
+            },
+            {
+                question: "Berapa jumlah alamat IP Host yang valid digunakan oleh perangkat klien pada jaringan dengan prefix /26?",
+                options: [
+                    "30 Host",
+                    "62 Host",
+                    "126 Host",
+                    "254 Host"
+                ],
+                answer: 1,
+                explanation: "Prefix /26 menyisakan 6 bit host (32 - 26 = 6). Rumusnya (2^6) - 2 = 64 - 2 = 62 Host valid."
+            },
+            {
+                question: "Action pada Firewall NAT MikroTik yang digunakan agar klien ber-IP Private dapat mengakses internet melalui IP Public router adalah...",
+                options: [
+                    "dst-nat",
+                    "redirect",
+                    "masquerade",
+                    "passthrough"
+                ],
+                answer: 2,
+                explanation: "Action masquerade pada chain srcnat menerjemahkan IP lokal klien menjadi IP publik pada interface WAN."
+            },
+            {
+                question: "Layanan server pada Linux Debian yang berfungsi menerjemahkan nama domain seperti smkbanjarasri.sch.id menjadi alamat IP adalah...",
+                options: [
+                    "Apache2",
+                    "ISC-DHCP-Server",
+                    "Bind9",
+                    "ProFTPD"
+                ],
+                answer: 2,
+                explanation: "Bind9 (Berkeley Internet Name Domain) adalah perangkat lunak DNS Server standar pada sistem operasi Linux."
+            },
+            {
+                question: "Nomor port default yang digunakan oleh protokol pensinyalan VoIP SIP (Session Initiation Protocol) adalah...",
+                options: [
+                    "Port 53",
+                    "Port 80",
+                    "Port 5060",
+                    "Port 8291"
+                ],
+                answer: 2,
+                explanation: "Protokol SIP bekerja pada port 5060 (UDP/TCP), sedangkan port 8291 adalah port default Winbox MikroTik."
+            },
+            {
+                question: "Protokol standar IEEE yang digunakan untuk memberi penandaan (tagging) paket multi-VLAN pada jalur port Trunk antar Switch dan Router adalah...",
+                options: [
+                    "IEEE 802.1Q",
+                    "IEEE 802.11ac",
+                    "IEEE 802.3af",
+                    "IEEE 802.1X"
+                ],
+                answer: 0,
+                explanation: "IEEE 802.1Q adalah standar VLAN tagging yang memungkinkan satu port Trunk membawa trafik dari banyak VLAN."
+            },
+            {
+                question: "Alat ukur pada praktikum jaringan Fiber Optik FTTH yang berfungsi mengukur kekuatan redaman sinyal cahaya (dBm) di sisi penerima adalah...",
+                options: [
+                    "Fusion Splicer",
+                    "Optical Power Meter (OPM)",
+                    "Fiber Cleaver",
+                    "LAN Cable Tester"
+                ],
+                answer: 1,
+                explanation: "OPM (Optical Power Meter) digunakan untuk mengukur daya terima sinyal optik dalam satuan dBm."
+            },
+            {
+                question: "Pada model referensi OSI 7 Layer, perangkat Switch yang meneruskan frame berdasarkan alamat fisik (MAC Address) bekerja pada lapisan...",
+                options: [
+                    "Layer 1 (Physical)",
+                    "Layer 2 (Data Link)",
+                    "Layer 3 (Network)",
+                    "Layer 4 (Transport)"
+                ],
+                answer: 1,
+                explanation: "Switch mengelola tabel MAC Address untuk meneruskan frame pada Layer 2 (Data Link)."
+            },
+            {
+                question: "Berapakah nilai Subnet Mask dalam format desimal bertitik untuk notasi prefix CIDR /28?",
+                options: [
+                    "255.255.255.192",
+                    "255.255.255.224",
+                    "255.255.255.240",
+                    "255.255.255.248"
+                ],
+                answer: 2,
+                explanation: "Prefix /28 memiliki 4 bit aktif pada oktet keempat (128+64+32+16 = 240), sehingga subnet mask-nya 255.255.255.240."
+            },
+            {
+                question: "Perintah pada Docker CLI yang digunakan untuk menampilkan daftar seluruh container yang sedang berjalan maupun yang sudah berhenti adalah...",
+                options: [
+                    "docker images",
+                    "docker ps -a",
+                    "docker build .",
+                    "docker network ls"
+                ],
+                answer: 1,
+                explanation: "Perintah 'docker ps -a' (all) menampilkan semua container baik yang berstatus Up (aktif) maupun Exited."
+            }
+        ];
 
-        // DOM Elements
-        const materiGrid = document.getElementById("materi-grid");
-        const emptyState = document.getElementById("empty-state");
-        const gradeButtons = document.querySelectorAll(".grade-btn");
-        const categoryButtons = document.querySelectorAll(".cat-btn");
-        const searchInput = document.getElementById("materi-search");
-        const resetFiltersBtn = document.getElementById("reset-filters-btn");
+        // State Variables
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
 
-        // Modal Elements
-        const modal = document.getElementById("materi-modal");
-        const closeModalBtn = document.getElementById("close-modal-btn");
-        const closeModalFooterBtn = document.getElementById("close-modal-footer-btn");
+        // DOM References
+        const materialsGrid = document.getElementById('materialsGrid');
+        const emptyState = document.getElementById('emptyState');
+        const resultCounter = document.getElementById('resultCounter');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const filterBtns = document.querySelectorAll('.filter-btn');
 
-        // Render Materi Cards
-        function renderMateri() {
-            const filtered = materiTKJ.filter(item => {
-                const matchGrade = currentGrade === "ALL" || item.grade === currentGrade;
-                const matchCat = currentCategory === "ALL" || item.category === currentCategory;
-                const q = searchQuery.toLowerCase().trim();
-                const matchSearch = !q || 
-                    item.title.toLowerCase().includes(q) || 
-                    item.summary.toLowerCase().includes(q) ||
-                    item.tools.some(t => t.toLowerCase().includes(q)) ||
-                    item.syllabus.some(s => s.toLowerCase().includes(q));
-                return matchGrade && matchCat && matchSearch;
+        // ==================== RENDER KATALOG KARTU MATERI ====================
+        function renderMaterials() {
+            const query = currentSearch.toLowerCase().trim();
+            const filtered = tkjMaterials.filter(item => {
+                const matchClass = currentFilter === 'all' || item.kelas === currentFilter;
+                const matchSearch = !query ||
+                    item.judul.toLowerCase().includes(query) ||
+                    item.deskripsi.toLowerCase().includes(query) ||
+                    item.kategori.toLowerCase().includes(query) ||
+                    item.tags.some(tag => tag.toLowerCase().includes(query));
+                return matchClass && matchSearch;
             });
 
-            materiGrid.innerHTML = "";
+            resultCounter.textContent = `Menampilkan ${filtered.length} dari ${tkjMaterials.length} modul materi`;
 
             if (filtered.length === 0) {
-                materiGrid.classList.add("hidden");
-                emptyState.classList.remove("hidden");
+                materialsGrid.innerHTML = '';
+                emptyState.classList.remove('hidden');
                 return;
             }
 
-            materiGrid.classList.remove("hidden");
-            emptyState.classList.add("hidden");
+            emptyState.classList.add('hidden');
+            materialsGrid.innerHTML = filtered.map(item => {
+                let badgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+                let hoverBorder = 'hover:border-emerald-400';
+                if (item.kelas === 'XI') {
+                    badgeClass = 'bg-sky-100 text-sky-800 border-sky-200';
+                    hoverBorder = 'hover:border-asriblue-400';
+                } else if (item.kelas === 'XII') {
+                    badgeClass = 'bg-amber-100 text-amber-900 border-amber-300';
+                    hoverBorder = 'hover:border-asrigold-500';
+                }
 
-            filtered.forEach(item => {
-                const gradeBadgeColor = item.grade === "X" 
-                    ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" 
-                    : item.grade === "XI" 
-                        ? "bg-tech-500/15 text-tech-400 border-tech-500/30" 
-                        : "bg-indigo-500/15 text-indigo-400 border-indigo-500/30";
-
-                const card = document.createElement("div");
-                card.className = "group rounded-3xl bg-navy-900/90 border border-slate-800 p-6 flex flex-col justify-between hover:border-tech-500/60 hover:bg-navy-800/70 transition-all cursor-pointer shadow-lg";
-                card.innerHTML = `
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-5">
-                            <div class="w-11 h-11 rounded-2xl bg-navy-950 border border-slate-700/80 text-tech-400 flex items-center justify-center group-hover:scale-110 group-hover:border-tech-400 transition-all">
-                                <i data-lucide="${item.icon}" class="w-5 h-5"></i>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="px-2.5 py-1 rounded-lg border text-xs font-mono font-bold ${gradeBadgeColor}">
-                                    Kelas ${item.grade}
+                return `
+                    <article onclick="openMaterialModal('${item.id}')" 
+                        class="group cursor-pointer bg-white rounded-2xl border border-slate-200 ${hoverBorder} p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                        
+                        <div>
+                            <!-- Header Kartu: Badge Kelas & Ikon -->
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-lg text-xs font-extrabold border ${badgeClass}">
+                                    Kelas ${item.kelas}
                                 </span>
+                                <div class="w-10 h-10 rounded-xl bg-navy-900 text-asriblue-400 group-hover:bg-asriblue-500 group-hover:text-white flex items-center justify-center text-base transition-colors">
+                                    <i class="fa-solid ${item.icon}"></i>
+                                </div>
                             </div>
+
+                            <!-- Kategori & Judul -->
+                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">${item.kategori}</p>
+                            <h3 class="text-lg font-extrabold text-navy-900 group-hover:text-asriblue-600 transition-colors leading-snug mb-2.5">
+                                ${item.judul}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                                ${item.deskripsi}
+                            </p>
                         </div>
 
-                        <span class="text-xs font-medium text-blue-400 block mb-1.5">${item.category}</span>
-                        <h3 class="text-lg font-bold text-white group-hover:text-tech-400 transition-colors leading-snug mb-3">
-                            ${item.title}
-                        </h3>
-                        <p class="text-slate-400 text-sm leading-relaxed line-clamp-3 mb-5">
-                            ${item.summary}
-                        </p>
-                    </div>
-
-                    <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                        <div class="flex flex-wrap gap-1.5">
-                            ${item.tools.slice(0, 2).map(tool => `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-navy-950 text-slate-300 border border-slate-800">${tool}</span>`).join("")}
+                        <!-- Footer Kartu: Tag & Tombol Buka Modul -->
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5">
+                                ${item.tags.map(tag => `<span class="px-2 py-0.5 text-[11px] font-semibold bg-slate-100 text-slate-600 rounded-md">${tag}</span>`).join('')}
+                            </div>
+                            <span class="text-xs font-extrabold text-asriblue-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 whitespace-nowrap">
+                                Buka Modul <i class="fa-solid fa-arrow-right"></i>
+                            </span>
                         </div>
-                        <span class="inline-flex items-center gap-1 text-xs font-semibold text-tech-400 group-hover:translate-x-1 transition-transform">
-                            Detail Silabus <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                        </span>
-                    </div>
+                    </article>
                 `;
+            }).join('');
+        }
 
-                card.addEventListener("click", () => openMateriModal(item));
-                materiGrid.appendChild(card);
+        // Event Listener Tab Filter Kelas
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-asriblue-500', 'text-white', 'shadow-sm', 'font-bold');
+                    b.classList.add('bg-navy-800', 'text-slate-300', 'font-semibold');
+                });
+                btn.classList.add('active', 'bg-asriblue-500', 'text-white', 'shadow-sm', 'font-bold');
+                btn.classList.remove('bg-navy-800', 'text-slate-300', 'font-semibold');
+
+                currentFilter = btn.getAttribute('data-filter');
+                renderMaterials();
             });
-
-            // Re-initialize Lucide icons for newly rendered elements
-            lucide.createIcons();
-        }
-
-        // Open Modal with Syllabus Details
-        function openMateriModal(item) {
-            document.getElementById("modal-grade").textContent = `KELAS ${item.grade}`;
-            document.getElementById("modal-category").textContent = item.category;
-            document.getElementById("modal-title").textContent = item.title;
-            document.getElementById("modal-desc").textContent = item.summary;
-            document.getElementById("modal-lab").textContent = item.labProject;
-
-            const syllabusList = document.getElementById("modal-syllabus");
-            syllabusList.innerHTML = item.syllabus.map(topic => `
-                <li class="flex items-start gap-3 text-sm text-slate-300 bg-navy-950/60 p-3 rounded-xl border border-slate-800/80">
-                    <i data-lucide="check-circle-2" class="w-4 h-4 text-tech-400 shrink-0 mt-0.5"></i>
-                    <span>${topic}</span>
-                </li>
-            `).join("");
-
-            const toolsContainer = document.getElementById("modal-tools");
-            toolsContainer.innerHTML = item.tools.map(tool => `
-                <span class="px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-300 border border-blue-500/30 text-xs font-mono">
-                    ${tool}
-                </span>
-            `).join("");
-
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-            document.body.style.overflow = "hidden";
-            lucide.createIcons();
-        }
-
-        // Close Modal
-        function closeMateriModal() {
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-            document.body.style.overflow = "";
-        }
-
-        closeModalBtn.addEventListener("click", closeMateriModal);
-        closeModalFooterBtn.addEventListener("click", closeMateriModal);
-        modal.addEventListener("click", (e) => {
-            if (e.target === modal) closeMateriModal();
         });
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && !modal.classList.contains("hidden")) {
-                closeMateriModal();
+
+        function filterByClassFromFooter(kelas) {
+            const targetBtn = document.querySelector(`.filter-btn[data-filter="${kelas}"]`);
+            if (targetBtn) targetBtn.click();
+            document.getElementById('katalog-materi').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Event Listener Pencarian Real-Time
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', currentSearch.length === 0);
+            renderMaterials();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            currentSearch = '';
+            clearSearchBtn.classList.add('hidden');
+            renderMaterials();
+            searchInput.focus();
+        });
+
+        function resetFilters() {
+            searchInput.value = '';
+            currentSearch = '';
+            clearSearchBtn.classList.add('hidden');
+            document.querySelector('.filter-btn[data-filter="all"]').click();
+        }
+
+        // ==================== MODAL DETAIL MATERI & SALIN KODE CLI ====================
+        const materialModal = document.getElementById('materialModal');
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const closeModalFooterBtn = document.getElementById('closeModalFooterBtn');
+
+        function openMaterialModal(id) {
+            const item = tkjMaterials.find(m => m.id === id);
+            if (!item) return;
+
+            document.getElementById('modalTitle').textContent = item.judul;
+            document.getElementById('modalClassBadge').textContent = `Kelas ${item.kelas}`;
+            document.getElementById('modalCategoryBadge').textContent = item.kategori;
+            document.getElementById('modalIconBox').innerHTML = `<i class="fa-solid ${item.icon}"></i>`;
+            document.getElementById('modalCodeTitle').textContent = item.codeTitle;
+            document.getElementById('modalCodeBlock').textContent = item.code;
+
+            // Reset tombol Salin Kode
+            resetCopyBtnUI();
+
+            // Isi Tujuan Pembelajaran
+            document.getElementById('modalObjectives').innerHTML = item.tujuan
+                .map(obj => `<li>${obj}</li>`).join('');
+
+            // Isi Ringkasan Teori
+            document.getElementById('modalTheory').innerHTML = item.teori
+                .map(p => `<p>${p}</p>`).join('');
+
+            // Isi Langkah Praktikum Lab
+            document.getElementById('modalLabSteps').innerHTML = item.praktikum
+                .map((step, idx) => `
+                    <li class="flex items-start gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                        <span class="w-6 h-6 rounded-full bg-navy-900 text-asrigold-400 text-xs font-extrabold flex items-center justify-center flex-shrink-0 mt-0.5">${idx + 1}</span>
+                        <span class="leading-relaxed">${step}</span>
+                    </li>
+                `).join('');
+
+            materialModal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeMaterialModal() {
+            materialModal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        closeModalBtn.addEventListener('click', closeMaterialModal);
+        closeModalFooterBtn.addEventListener('click', closeMaterialModal);
+        modalBackdrop.addEventListener('click', closeMaterialModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !materialModal.classList.contains('hidden')) {
+                closeMaterialModal();
             }
         });
 
-        // Filter Event Listeners: Grade
-        gradeButtons.forEach(btn => {
-            btn.addEventListener("click", () => {
-                gradeButtons.forEach(b => {
-                    b.classList.remove("bg-tech-500", "text-navy-950");
-                    b.classList.add("bg-navy-800", "text-slate-300", "border", "border-slate-700");
-                });
-                btn.classList.remove("bg-navy-800", "text-slate-300", "border", "border-slate-700");
-                btn.classList.add("bg-tech-500", "text-navy-950");
-                currentGrade = btn.dataset.grade;
-                renderMateri();
+        function resetCopyBtnUI() {
+            const copyBtn = document.getElementById('copyCodeBtn');
+            const copyIcon = document.getElementById('copyBtnIcon');
+            const copyText = document.getElementById('copyBtnText');
+            copyBtn.classList.remove('bg-emerald-600');
+            copyBtn.classList.add('bg-navy-900');
+            copyIcon.className = 'fa-regular fa-copy';
+            copyText.textContent = 'Salin Kode';
+        }
+
+        // Copy to Clipboard menggunakan document.execCommand('copy') agar kompatibel dengan iFrame
+        function copyModalCode() {
+            const codeText = document.getElementById('modalCodeBlock').textContent;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = codeText;
+            tempTextArea.style.position = 'fixed';
+            tempTextArea.style.left = '-9999px';
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand('copy');
+                const copyBtn = document.getElementById('copyCodeBtn');
+                const copyIcon = document.getElementById('copyBtnIcon');
+                const copyText = document.getElementById('copyBtnText');
+                copyBtn.classList.remove('bg-navy-900');
+                copyBtn.classList.add('bg-emerald-600');
+                copyIcon.className = 'fa-solid fa-check';
+                copyText.textContent = 'Kode Tersalin!';
+                setTimeout(resetCopyBtnUI, 2200);
+            } catch (err) {
+                console.error('Gagal menyalin kode CLI:', err);
+            }
+            document.body.removeChild(tempTextArea);
+        }
+
+        // ==================== KALKULATOR SUBNETTING IPv4 REAL-TIME ====================
+        const cidrSelect = document.getElementById('cidrSelect');
+        const ipInput = document.getElementById('ipInput');
+
+        function populateCidrOptions() {
+            for (let cidr = 8; cidr <= 30; cidr++) {
+                const maskInt = (~0 << (32 - cidr)) >>> 0;
+                const maskStr = [
+                    (maskInt >>> 24) & 255,
+                    (maskInt >>> 16) & 255,
+                    (maskInt >>> 8) & 255,
+                    maskInt & 255
+                ].join('.');
+                const option = document.createElement('option');
+                option.value = cidr;
+                option.textContent = `/${cidr} (${maskStr})`;
+                if (cidr === 24) option.selected = true;
+                cidrSelect.appendChild(option);
+            }
+        }
+
+        function setSubnetPreset(ip, cidr) {
+            ipInput.value = ip;
+            cidrSelect.value = cidr;
+            calculateSubnet();
+        }
+
+        function calculateSubnet() {
+            const ipStr = ipInput.value.trim();
+            const cidr = parseInt(cidrSelect.value, 10);
+            const errorBox = document.getElementById('subnetError');
+            const resultBox = document.getElementById('subnetResultBox');
+
+            const octets = ipStr.split('.');
+            const isValid = octets.length === 4 && octets.every(o => {
+                if (!/^\d+$/.test(o)) return false;
+                const num = parseInt(o, 10);
+                return num >= 0 && num <= 255;
             });
-        });
 
-        // Filter Event Listeners: Category
-        categoryButtons.forEach(btn => {
-            btn.addEventListener("click", () => {
-                categoryButtons.forEach(b => {
-                    b.classList.remove("bg-blue-600", "text-white");
-                    b.classList.add("bg-navy-800", "text-slate-300", "border", "border-slate-700");
-                });
-                btn.classList.remove("bg-navy-800", "text-slate-300", "border", "border-slate-700");
-                btn.classList.add("bg-blue-600", "text-white");
-                currentCategory = btn.dataset.cat;
-                renderMateri();
+            if (!isValid) {
+                errorBox.classList.remove('hidden');
+                resultBox.classList.add('opacity-40');
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+            resultBox.classList.remove('opacity-40');
+
+            const o1 = parseInt(octets[0], 10);
+            const o2 = parseInt(octets[1], 10);
+            const o3 = parseInt(octets[2], 10);
+            const o4 = parseInt(octets[3], 10);
+
+            const ipInt = ((o1 << 24) | (o2 << 16) | (o3 << 8) | o4) >>> 0;
+            const maskInt = (~0 << (32 - cidr)) >>> 0;
+            const wildcardInt = (~maskInt) >>> 0;
+            const networkInt = (ipInt & maskInt) >>> 0;
+            const broadcastInt = (networkInt | wildcardInt) >>> 0;
+
+            const intToIp = (num) => [
+                (num >>> 24) & 255,
+                (num >>> 16) & 255,
+                (num >>> 8) & 255,
+                num & 255
+            ].join('.');
+
+            const firstHostInt = (networkInt + 1) >>> 0;
+            const lastHostInt = (broadcastInt - 1) >>> 0;
+            const totalAddresses = Math.pow(2, 32 - cidr);
+            const validHosts = totalAddresses - 2;
+
+            // Identifikasi Kelas IP & Status Private/Public
+            let ipClass = 'Kelas A';
+            let ipScope = (o1 === 10) ? 'Private IP' : 'Public IP';
+            if (o1 >= 128 && o1 <= 191) {
+                ipClass = 'Kelas B';
+                ipScope = (o1 === 172 && o2 >= 16 && o2 <= 31) ? 'Private IP' : 'Public IP';
+            } else if (o1 >= 192 && o1 <= 223) {
+                ipClass = 'Kelas C';
+                ipScope = (o1 === 192 && o2 === 168) ? 'Private IP' : 'Public IP';
+            } else if (o1 === 127) {
+                ipClass = 'Kelas A';
+                ipScope = 'Loopback';
+            } else if (o1 >= 224) {
+                ipClass = 'Kelas D/E';
+                ipScope = 'Multicast/Riset';
+            }
+
+            document.getElementById('resNetwork').textContent = intToIp(networkInt);
+            document.getElementById('resBroadcast').textContent = intToIp(broadcastInt);
+            document.getElementById('resNetmask').textContent = intToIp(maskInt);
+            document.getElementById('resWildcard').textContent = intToIp(wildcardInt);
+            document.getElementById('resRange').textContent = `${intToIp(firstHostInt)} - ${intToIp(lastHostInt)}`;
+            document.getElementById('resTotalHosts').textContent = `${totalAddresses.toLocaleString('id-ID')} Total / ${validHosts.toLocaleString('id-ID')} Valid`;
+            document.getElementById('resClass').textContent = `${ipClass} (${ipScope})`;
+        }
+
+        // Perhitungan otomatis real-time saat mengetik IP atau mengganti CIDR
+        ipInput.addEventListener('input', calculateSubnet);
+        cidrSelect.addEventListener('change', calculateSubnet);
+
+        // ==================== KUIS KILAT TKJ (10 SOAL) ====================
+        const quizContainer = document.getElementById('quizContainer');
+        const quizProgressBadge = document.getElementById('quizProgressBadge');
+
+        function renderQuiz() {
+            if (currentQuizIndex >= quizQuestions.length) {
+                quizProgressBadge.textContent = 'Selesai';
+                const percentage = Math.round((quizScore / quizQuestions.length) * 100);
+                let predicate = 'Perlu Belajar Lagi';
+                let badgeStyle = 'text-amber-700 bg-amber-50 border-amber-200';
+                if (percentage >= 80) {
+                    predicate = 'Sangat Kompeten & Siap UKK!';
+                    badgeStyle = 'text-emerald-700 bg-emerald-50 border-emerald-200';
+                } else if (percentage >= 60) {
+                    predicate = 'Cukup Baik, Terus Berlatih!';
+                    badgeStyle = 'text-sky-700 bg-sky-50 border-sky-200';
+                }
+
+                quizContainer.innerHTML = `
+                    <div class="text-center py-4 space-y-4 my-auto">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-asrigold-500/20 text-asrigold-600 flex items-center justify-center text-3xl shadow-inner">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Hasil Evaluasi Kuis TKJ</p>
+                            <div class="text-4xl font-black text-navy-900 mt-1">${quizScore} / ${quizQuestions.length} <span class="text-lg font-bold text-slate-500">(${percentage}%)</span></div>
+                        </div>
+                        <div class="inline-block px-4 py-1.5 rounded-xl border text-xs font-extrabold ${badgeStyle}">
+                            ${predicate}
+                        </div>
+                        <p class="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
+                            Pelajari kembali modul CLI dan teori pada katalog materi untuk memperkuat penguasaan kompetensi TKJ SMK Banjar Asri Cimaung.
+                        </p>
+                        <button type="button" onclick="restartQuiz()" class="w-full py-3 px-4 rounded-xl bg-navy-900 hover:bg-asriblue-600 text-white font-extrabold text-sm shadow transition">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i>Ulangi Kuis Dari Awal
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = quizQuestions[currentQuizIndex];
+            quizProgressBadge.textContent = `Soal ${currentQuizIndex + 1}/${quizQuestions.length}`;
+            quizAnswered = false;
+
+            quizContainer.innerHTML = `
+                <div class="space-y-4">
+                    <p class="text-sm font-extrabold text-navy-900 leading-relaxed">${currentQuizIndex + 1}. ${q.question}</p>
+                    <div id="quizOptions" class="space-y-2">
+                        ${q.options.map((opt, idx) => `
+                            <button type="button" onclick="selectQuizOption(${idx})" data-idx="${idx}"
+                                class="quiz-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-asriblue-500 hover:bg-sky-50/60 text-xs sm:text-sm font-medium text-slate-700 transition flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center flex-shrink-0">${String.fromCharCode(65 + idx)}</span>
+                                <span>${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="quizFeedback" class="hidden p-3.5 rounded-xl text-xs leading-relaxed"></div>
+                </div>
+                <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-500">Skor saat ini: <strong class="text-navy-900 font-extrabold">${quizScore}</strong></span>
+                    <button type="button" id="nextQuizBtn" onclick="nextQuizQuestion()" disabled
+                        class="px-4 py-2 rounded-xl bg-slate-200 text-slate-400 font-bold text-xs cursor-not-allowed transition">
+                        Lanjut <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function selectQuizOption(selectedIndex) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = quizQuestions[currentQuizIndex];
+            const isCorrect = selectedIndex === q.answer;
+            if (isCorrect) quizScore++;
+
+            const optionBtns = document.querySelectorAll('.quiz-opt-btn');
+            optionBtns.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-asriblue-500', 'hover:bg-sky-50/60');
+                if (idx === q.answer) {
+                    btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-950', 'font-bold');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-red-50', 'border-red-400', 'text-red-950');
+                } else {
+                    btn.classList.add('opacity-55');
+                }
             });
-        });
 
-        // Search Input Listener
-        searchInput.addEventListener("input", (e) => {
-            searchQuery = e.target.value;
-            renderMateri();
-        });
+            const feedbackEl = document.getElementById('quizFeedback');
+            feedbackEl.classList.remove('hidden');
+            if (isCorrect) {
+                feedbackEl.className = 'p-3.5 rounded-xl text-xs leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900';
+                feedbackEl.innerHTML = `<strong><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>Jawaban Benar!</strong> ${q.explanation}`;
+            } else {
+                feedbackEl.className = 'p-3.5 rounded-xl text-xs leading-relaxed bg-red-50 border border-red-200 text-red-900';
+                feedbackEl.innerHTML = `<strong><i class="fa-solid fa-circle-xmark text-red-600 mr-1"></i>Kurang Tepat.</strong> ${q.explanation}`;
+            }
 
-        // Reset Filters Button
-        resetFiltersBtn.addEventListener("click", () => {
-            currentGrade = "ALL";
-            currentCategory = "ALL";
-            searchQuery = "";
-            searchInput.value = "";
-            gradeButtons[0].click();
-            categoryButtons[0].click();
-        });
+            const nextBtn = document.getElementById('nextQuizBtn');
+            nextBtn.disabled = false;
+            nextBtn.className = 'px-4 py-2 rounded-xl bg-asriblue-600 hover:bg-asriblue-500 text-white font-extrabold text-xs shadow transition cursor-pointer';
+            nextBtn.innerHTML = currentQuizIndex === quizQuestions.length - 1
+                ? 'Lihat Hasil Akhir <i class="fa-solid fa-flag-checkered ml-1"></i>'
+                : 'Soal Berikutnya <i class="fa-solid fa-arrow-right ml-1"></i>';
+        }
 
-        // Mobile Navigation Toggle
-        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-        const mobileMenu = document.getElementById("mobile-menu");
-        const mobileLinks = document.querySelectorAll(".mobile-link");
+        function nextQuizQuestion() {
+            currentQuizIndex++;
+            renderQuiz();
+        }
 
-        mobileMenuBtn.addEventListener("click", () => {
-            mobileMenu.classList.toggle("hidden");
-        });
+        function restartQuiz() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            renderQuiz();
+        }
 
-        mobileLinks.forEach(link => {
-            link.addEventListener("click", () => {
-                mobileMenu.classList.add("hidden");
-            });
-        });
-
-        // Contact Form Submission (Custom Message Box)
-        const contactForm = document.getElementById("contact-form");
-        const formFeedback = document.getElementById("form-feedback");
-
-        contactForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            formFeedback.classList.remove("hidden");
-            contactForm.reset();
-            setTimeout(() => {
-                formFeedback.classList.add("hidden");
-            }, 6000);
-        });
-
-        // Initial Render
-        document.addEventListener("DOMContentLoaded", () => {
-            renderMateri();
-            lucide.createIcons();
+        // ==================== INITIALIZATION ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMaterials();
+            populateCidrOptions();
+            calculateSubnet();
+            renderQuiz();
         });
     </script>
 </body>
 </html>
-
